@@ -1,0 +1,1326 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><title>AI Mod Translator — V1.2</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--panel2:#18263a;--line:#2b3a50;--text:#edf3fb;--muted:#9eafc4;--accent:#55d6a5;--blue:#76a9ff;--warn:#ffd27a;--danger:#ff8e8e;--scale:1}*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b1220,#111e31 55%,#0b1220);color:var(--text);font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;font-size:calc(14px * var(--scale));min-height:100vh}.wrap{max-width:1050px;margin:auto;padding:14px 12px 42px}.hero{padding:16px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,#17283d,#111a2a);box-shadow:0 12px 36px #0005}.brand{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.brandLeft{display:flex;gap:10px;align-items:center}.logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#55d6a5,#76a9ff);display:grid;place-items:center;color:#071521;font-weight:900;font-size:19px}.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.4px}.hero h1{font-size:clamp(19px,3.5vw,26px);margin:2px 0}.hero p{color:var(--muted);margin:8px 0 0;line-height:1.55;font-size:calc(13px * var(--scale))}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px}.stat{padding:11px}.stat b{display:block;font-size:20px;color:var(--accent)}.stat span{color:var(--muted);font-size:11px}.reviewGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}.fileReportGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}.rbox{background:#0f1a2b;border:1px solid var(--line);border-radius:12px;padding:9px 10px;cursor:pointer;text-align:right;transition:border-color .15s,background .15s,transform .1s;color:var(--text);font:inherit}.rbox:hover{border-color:#4b6789}.rbox.active{border-width:2px;background:#16273f}.rboxHead{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:11px;color:var(--muted)}.rboxNum{font-size:20px;font-weight:800;margin-top:3px}.rbox.ok.active,.rbox.ok:hover{border-color:var(--accent)}.rbox.ok .rboxNum,.rbox.ok .rboxPct{color:var(--accent)}.rbox.err.active,.rbox.err:hover{border-color:var(--danger)}.rbox.err .rboxNum,.rbox.err .rboxPct{color:var(--danger)}.rbox.pend.active,.rbox.pend:hover{border-color:var(--blue)}.rbox.pend .rboxNum,.rbox.pend .rboxPct{color:var(--blue)}.rbox.warn.active,.rbox.warn:hover{border-color:var(--warn)}.rbox.warn .rboxNum,.rbox.warn .rboxPct{color:var(--warn)}.rbox.mute.active,.rbox.mute:hover{border-color:#8da2bc}.rbox.mute .rboxNum,.rbox.mute .rboxPct{color:#b7c6d9}.entriesScroll{max-height:520px;overflow-y:auto;padding-inline-end:4px}.issueNote{margin-top:6px;padding:6px 8px;border-radius:8px;font-size:11.5px;line-height:1.45}.issueNote.warn{background:#2d2412;border:1px solid #6b5322;color:#ffe29d}.issueNote.err{background:#2f161a;border:1px solid #753841;color:#ffb8c0}.card{padding:14px;margin-top:11px}.card h2{font-size:16px;margin:0 0 10px;color:var(--accent)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.btn,input[type=file],input[type=search]{font:inherit}.btn{border:0;border-radius:10px;padding:9px 13px;font-weight:700;cursor:pointer;background:var(--accent);color:#071a16;white-space:nowrap}.btn.secondary{background:#263a55;color:var(--text);border:1px solid #3a506c}.btn.blue{background:var(--blue);color:#071426}.btn.sm{padding:6px 10px;font-size:12px}.btn:disabled{opacity:.45;cursor:not-allowed}.filebox{padding:10px;border:1px dashed #58708e;border-radius:11px;flex:1;min-width:190px}.filebox input{width:100%;color:var(--muted)}.muted{color:var(--muted);font-size:12px;line-height:1.55}.status{margin-top:10px;padding:9px 11px;border-radius:10px;background:#101a29;color:var(--muted);font-size:12.5px;white-space:pre-wrap}.status.ok{color:#a9f2d5;border:1px solid #285f4c}.status.err{color:#ffc0c0;border:1px solid #754040}.toolbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.toolbar input,.toolbar select{flex:1;min-width:130px;background:#0c1625;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:8px 10px}.partial{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}.entry{padding:10px;border:1px solid var(--line);border-radius:12px;background:#0e1928;margin:7px 0}.entryhead{display:flex;justify-content:space-between;gap:8px;align-items:center}.entry.sbs .entryBody{display:grid;grid-template-columns:1fr 1fr;gap:8px}.path{font-size:11px;color:var(--blue);word-break:break-all}.tag{font-size:10px;border:1px solid #45627d;border-radius:16px;padding:2px 8px;color:#b9d6f5;white-space:nowrap}.source{font-size:calc(13.5px * var(--scale));line-height:1.55;margin:7px 0;color:#dce7f4;white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left;background:#0b1420;padding:8px;border-radius:8px}.entry textarea{width:100%;min-height:52px;resize:vertical;border-radius:9px;border:1px solid #36516d;background:#111f31;color:#fff;padding:8px;font:inherit;line-height:1.55}.empty{text-align:center;padding:24px;color:var(--muted)}.foot{margin-top:16px;text-align:center;color:#71849b;font-size:11px;line-height:1.6}details{margin-top:10px;color:var(--muted);font-size:12.5px}code{color:#b9d6f5;direction:ltr;display:inline-block}@media(max-width:650px){.grid,.reviewGrid,.fileReportGrid{grid-template-columns:repeat(2,1fr)}.entry.sbs .entryBody{grid-template-columns:1fr}.wrap{padding:10px}.hero{padding:13px}.card{padding:11px}.btn{flex:1}}
+</style></head>
+<body><main class="wrap">
+<section class="hero"><div class="brand"><div class="brandLeft"><div class="logo">AI</div><div><div class="eyebrow">PROJECT ZOMBOID · ARABIC LOCALIZATION SUITE</div><h1>مترجم مودات Project Zomboid</h1><div id="modInfoBanner" class="muted">العربية افتراضية · Google Translate المباشر بلا مفتاح API</div></div></div><div class="row"><button id="fontDecBtn" class="btn secondary sm" title="تصغير الخط">A-</button><button id="fontResetBtn" class="btn secondary sm" title="حجم قياسي">A</button><button id="fontIncBtn" class="btn secondary sm" title="تكبير الخط">A+</button></div></div><p>استورد ملف ZIP أو مجلد مود كامل، استخرج النصوص تلقائياً إلى العربية عبر Google Translate دون مفتاح API، راجع وصحح ثم صدّر ZIP محافظاً على البنية الأصلية.</p></section>
+<section class="grid"><div class="stat"><b id="sFiles">0</b><span>ملفات الأرشيف</span></div><div class="stat"><b id="sLua">0</b><span>ملفات Lua / Translate</span></div><div class="stat"><b id="sEntries">0</b><span>نصوص مكتشفة</span></div><div class="stat"><b id="sDone">0</b><span>ترجمات مكتملة</span></div></section>
+<section class="card"><h2>1. استيراد مود (ZIP أو مجلد)</h2><div class="row"><div class="filebox"><label class="muted">ملف ZIP:<input id="zipInput" type="file" accept=".zip,application/zip"></label></div><div class="filebox"><label class="muted">مجلد مود مفكوك:<input id="folderInput" type="file" webkitdirectory directory multiple></label></div><button id="sampleBtn" class="btn secondary">مود تجريبي</button></div><div class="row" style="margin-top:8px"><label class="partial"><input id="autoTranslateImport" type="checkbox"> بدء الترجمة للعربية تلقائياً فور الاستيراد</label></div><div id="status" class="status">اختر ملف ZIP أو مجلد مود، أو حمّل المود التجريبي المرفق.</div><div id="saveState" class="muted" aria-live="polite">لا توجد تعديلات محفوظة بعد.</div></section>
+<section class="card"><h2>2. محرك الترجمة المباشر (Google Translate مجاناً بلا مفتاح)</h2>
+<div class="muted">يعمل تلقائياً عبر Google Translate المباشر من الإنجليزية إلى العربية دون أي API Key، مع مرآة بديلة وMyMemory عند الضغط (HTTP 429).</div>
+<div class="toolbar" style="margin-top:8px"><select id="engineSelect" aria-label="محرك الترجمة"><option value="google" selected>Google Translate المباشر (الأساسي بلا مفتاح)</option><option value="mymemory">MyMemory (احتياطي مجاني بلا مفتاح)</option><option value="libre">LibreTranslate (اختياري)</option><option value="openai">OpenAI المتوافق (اختياري تماماً)</option></select><input id="srcLang" type="text" value="en" placeholder="المصدر (en)" style="max-width:90px"><input id="tgtLang" type="text" value="ar" placeholder="الهدف (ar)" style="max-width:90px"><input id="apiBatch" type="number" min="1" max="25" value="16" placeholder="حجم الدفعة" style="max-width:90px"><input id="apiRetries" type="number" min="0" max="6" value="4" placeholder="المحاولات" style="max-width:85px"><input id="apiTimeout" type="number" min="10" max="120" value="30" placeholder="المهلة (ث)" style="max-width:85px"></div>
+<details><summary>إعدادات خادم مخصص اختياري (LibreTranslate / OpenAI فقط — غير مطلوب)</summary><div class="toolbar" style="margin-top:8px"><input id="apiEndpoint" type="url" value="" placeholder="Endpoint اختياري (https://...)"><input id="apiModel" type="text" value="gpt-4o-mini" placeholder="Model (اختياري)"><input id="apiKey" type="password" autocomplete="off" placeholder="API key (اختياري لهذا الخادم فقط)"></div></details>
+<div class="row" style="margin-top:8px"><button id="aiTranslateBtn" class="btn" disabled>ترجمة عبر Google Translate</button><button id="translateSelectedBtn" class="btn blue" disabled>ترجمة المحددة</button><button id="aiStopBtn" class="btn secondary" disabled>إيقاف</button><button id="testEngineBtn" class="btn secondary">فحص اتصال المحرك الآن</button></div><div id="apiStatus" class="status">المحرك جاهز للعمل مباشرة دون مفتاح API.</div>
+</section>
+<section class="card"><h2>3. مراجعة النصوص (الحالات والأدوات)</h2>
+<div class="reviewGrid" role="tablist" aria-label="حالات مراجعة الترجمة">
+  <button type="button" id="boxSuccess" class="rbox ok" data-bucket="done"><div class="rboxHead"><span>تمت الترجمة بنجاح</span><span id="pctSuccess" class="rboxPct">0%</span></div><div id="cntSuccess" class="rboxNum">0</div></button>
+  <button type="button" id="boxFailed" class="rbox err" data-bucket="failed"><div class="rboxHead"><span>فشلت الترجمة</span><span id="pctFailed" class="rboxPct">0%</span></div><div id="cntFailed" class="rboxNum">0</div></button>
+  <button type="button" id="boxUntranslated" class="rbox pend" data-bucket="pending"><div class="rboxHead"><span>لم تتم ترجمتها</span><span id="pctUntranslated" class="rboxPct">0%</span></div><div id="cntUntranslated" class="rboxNum">0</div></button>
+  <button type="button" id="boxReview" class="rbox warn" data-bucket="mismatch"><div class="rboxHead"><span>تحتاج إلى مراجعة</span><span id="pctReview" class="rboxPct">0%</span></div><div id="cntReview" class="rboxNum">0</div></button>
+</div>
+<div class="toolbar"><select id="fileFilter" aria-label="تصفية حسب الملف"><option value="">كل الملفات</option></select><input id="search" type="search" placeholder="ابحث في النص الإنجليزي أو العربي أو المسار…"><select id="statusFilter" aria-label="تصفية حالة الترجمة"><option value="all">كل النصوص</option><option value="done">تمت الترجمة بنجاح</option><option value="failed">فشلت الترجمة</option><option value="pending">لم تتم ترجمتها</option><option value="mismatch">تحتاج إلى مراجعة</option><option value="en_only">إنجليزية فقط</option><option value="ar_only">عربية فقط</option><option value="duplicates">مكررة</option></select></div>
+<div class="toolbar"><input id="findText" type="text" placeholder="بحث للاستبدال في الترجمات…"><input id="replaceText" type="text" placeholder="الاستبدال بـ…"><button id="findReplaceBtn" class="btn secondary sm">استبدال جماعي</button><button id="undoBtn" class="btn secondary sm" disabled>تراجع</button><button id="sideBySideBtn" class="btn secondary sm">جنباً إلى جنب</button><button id="selectAllBtn" class="btn secondary sm">تحديد المصفّاة</button></div>
+<div class="row" style="margin-bottom:8px"><button id="fillBtn" class="btn secondary sm" disabled>تطبيق القاموس المصغّر</button><button id="clearBtn" class="btn secondary sm" disabled>مسح الكل</button><button id="exportMemoryBtn" class="btn secondary sm" disabled>تصدير الذاكرة</button><label class="btn secondary sm" style="display:inline-flex;align-items:center;gap:4px">استيراد ذاكرة<input id="importMemoryFile" type="file" accept=".json,application/json" hidden></label><button id="exportCsvBtn" class="btn secondary sm" disabled>تصدير CSV</button><label class="btn secondary sm" style="display:inline-flex;align-items:center;gap:4px">استيراد CSV<input id="importCsvFile" type="file" accept=".csv,text/csv" hidden></label><button id="exportSessionBtn" class="btn secondary sm" disabled>نسخة جلسة</button><label class="btn secondary sm" style="display:inline-flex;align-items:center;gap:4px">استعادة جلسة<input id="importSessionFile" type="file" accept=".json,application/json" hidden></label></div>
+<div id="memoryStatus" class="status">الحفظ التلقائي مفعّل. اضغط على أي مربع حالة لتصفية النصوص، أو عدّل يدوياً.</div><div id="entries" class="empty entriesScroll">لم يتم تحميل أي مود بعد.</div></section>
+<section class="card"><h2>4. تدقيق مفاتيح التوطين وقاموس المصطلحات</h2>
+<div class="muted">يفحص استدعاءات getText("KEY") داخل Lua ويقارنها بمفاتيح Translate/EN، ويطبق قاموس المصطلحات الموحد.</div>
+<div class="row" style="margin-top:8px"><button id="auditBtn" class="btn blue sm" disabled>فحص مفاتيح getText</button><button id="applyGlossaryBtn" class="btn secondary sm" disabled>تطبيق القاموس على الناقص</button><button id="exportGlossaryBtn" class="btn secondary sm">تصدير JSON</button><label class="partial"><input id="glossaryWhole" type="checkbox"> مطابقة داخل الجملة</label><input id="glossaryFile" type="file" accept=".json,application/json" style="max-width:170px"></div>
+<textarea id="glossaryText" style="width:100%;min-height:90px;margin-top:8px;background:#0c1625;color:#edf3fb;border:1px solid var(--line);border-radius:10px;padding:10px;font:12.5px/1.6 monospace" spellcheck="false">[{"source":"Wooden Plank","target":"لوح خشبي"},{"source":"First Aid Kit","target":"حقيبة إسعافات أولية"},{"source":"Inventory","target":"المخزون"},{"source":"Health","target":"الصحة"}]</textarea>
+<div id="auditStatus" class="status">لم يتم إجراء تدقيق بعد.</div>
+</section>
+<section class="card"><h2>5. دعم العربية داخل اللعبة وتقارير الملفات والتصدير</h2>
+<div class="row"><button id="arabicAuditBtn" class="btn secondary sm">فحص الخطوط والاتجاه RTL</button><button id="reviewBtn" class="btn blue sm" disabled>فحص الترجمات</button><button id="qualityBtn" class="btn secondary sm" disabled>تدقيق الجودة الشامل</button><button id="qualityExportBtn" class="btn secondary sm" disabled>تقرير الجودة JSON</button><button id="exportBtn" class="btn" disabled>إنشاء ZIP المعرّب</button></div>
+<div class="toolbar" style="margin-top:8px"><select id="pzModeSelect" aria-label="معيار لغة Project Zomboid"><option value="AUTO" selected>معيار اللغة: تلقائي ذكي (AR افتراضي / ARB عند وجوده)</option><option value="FORCE_AR">AR الرسمي المعتمد (Build 41/42)</option><option value="FORCE_ARB">ARB مخصص (فقط لأدوات ARB)</option></select><label class="partial"><input id="genLangTxt" type="checkbox" checked> إنشاء language.txt (UTF-8)</label></div>
+<div class="row" style="margin-top:8px"><label class="partial"><input id="allowPartial" type="checkbox"> التصدير الجزئي</label><label class="partial"><input id="arabicFolder" type="checkbox" checked> مجلد Translate/AR مع إبقاء EN</label><label class="partial"><input id="shapeArabicExport" type="checkbox"> تشكيل الحروف العربية المتصلة عند التصدير (Shaping + BiDi)</label></div>
+<div class="toolbar" style="margin-top:8px"><input id="shaperPreviewInput" type="text" value="حقيبة إسعافات (%1$s) - AK-47" placeholder="جرّب نصاً لمعاينة التشكيل والاتجاه…"><button id="shaperPreviewBtn" class="btn secondary sm">معاينة التشكيل</button></div>
+<div id="shaperPreviewOut" class="status">معاينة Shaping/BiDi لخطوط اللعبة ستظهر هنا.</div>
+<div id="pzProfileBox" class="status">نظام اللغة المعتمد: بانتظار استيراد المود.</div>
+<div class="fileReportGrid" role="tablist" aria-label="تقرير حالة ملفات المود">
+  <button type="button" id="repFileSuccess" class="rbox ok" data-file-outcome="success"><div class="rboxHead"><span>تمت ترجمتها بنجاح</span></div><div id="cntFileSuccess" class="rboxNum">0</div></button>
+  <button type="button" id="repFileFailed" class="rbox err" data-file-outcome="failed"><div class="rboxHead"><span>فشلت ترجمتها</span></div><div id="cntFileFailed" class="rboxNum">0</div></button>
+  <button type="button" id="repFileIncomplete" class="rbox pend" data-file-outcome="incomplete"><div class="rboxHead"><span>لم تستطع الترجمة</span></div><div id="cntFileIncomplete" class="rboxNum">0</div></button>
+  <button type="button" id="repFileSkipped" class="rbox mute" data-file-outcome="skipped"><div class="rboxHead"><span>تجاوز (بلا نصوص)</span></div><div id="cntFileSkipped" class="rboxNum">0</div></button>
+  <button type="button" id="repFileErrors" class="rbox warn" data-file-outcome="errors"><div class="rboxHead"><span>أخطاء تحتاج إصلاح</span></div><div id="cntFileErrors" class="rboxNum">0</div></button>
+</div>
+<div id="fileReportList" class="entriesScroll" style="max-height:220px;margin-top:8px"></div>
+<div id="review" class="status">سيظهر تقرير الفحص والتصدير هنا.</div></section>
+<div class="foot">AI Mod Translator · Google Translate بلا مفتاح · ZIP + مجلدات · تشكيل العربية · CRC32</div>
+</main>
+<script>
+/* bundled: translator_core_v03.js */
+/* AI Mod Translator V0.3 core helpers. Browser + Node compatible. */
+(function (root) {
+  'use strict';
+  const MAX_ENTRIES = 10000;
+  const MAX_ENTRY_BYTES = 64 * 1024 * 1024;
+  const MAX_TOTAL_BYTES = 512 * 1024 * 1024;
+  const MAX_COMPRESSION_RATIO = 200;
+
+  function isTranslatePath(path) {
+    return /(?:^|\/)Translate(?:\/|$)/i.test(String(path).replace(/\\/g, '/'));
+  }
+
+  function isLanguageMetadataFile(path) {
+    var norm = String(path).replace(/\\/g, '/');
+    return /(?:^|\/)Translate\/[A-Za-z]{2,3}\/language\.txt$/i.test(norm);
+  }
+
+  function isArabicTranslatePath(path) {
+    var norm = String(path).replace(/\\/g, '/');
+    if (isLanguageMetadataFile(norm)) return false;
+    return /(?:^|\/)Translate\/(?:AR|ARB)\//i.test(norm) || /[_-](?:AR|ARB)\.[^./]+$/i.test(norm);
+  }
+
+  function getArabicTranslatePath(path, targetCode) {
+    const code = (targetCode || 'AR').toUpperCase();
+    const normalized = String(path).replace(/\\/g, '/');
+    const marker = /(^|\/)Translate(\/|$)/i.exec(normalized);
+    if (!marker) throw new Error('المسار ليس ملف Translate.');
+    const prefixEnd = marker.index + marker[0].length;
+    const prefix = normalized.slice(0, prefixEnd);
+    const rest = normalized.slice(prefixEnd);
+    const segments = rest.split('/');
+    if (!segments[0]) throw new Error('مسار Translate غير مكتمل.');
+    if (/^(?:AR|ARB)$/i.test(segments[0])) throw new Error('الملف موجود أصلاً داخل مجلد ' + segments[0].toUpperCase() + '؛ لن نستبدله تلقائياً.');
+    if (/^[A-Z]{2,3}$/i.test(segments[0]) && !/^EN$/i.test(segments[0])) {
+      throw new Error('هذا الملف ليس ضمن مجلد EN؛ لن أفترض طريقة تحويل لغة أخرى.');
+    }
+    if (/^EN$/i.test(segments[0])) segments[0] = code;
+    else segments.unshift(code);
+    let result = prefix + segments.join('/');
+    result = result.replace(/([_-])EN(?=\.[^./]+$)/i, '$1' + code);
+    return result;
+  }
+
+  function getTranslationKey(source, valueStart) {
+    const lineStart = source.lastIndexOf('\n', Math.max(0, valueStart - 1)) + 1;
+    const before = source.slice(lineStart, valueStart);
+    const match = before.match(/^\s*([A-Za-z_][A-Za-z0-9_.]*)\s*=\s*$/);
+    return match ? match[1] : null;
+  }
+
+  function applySpanEdits(source, edits) {
+    const ordered = [...edits].sort((a, b) => b.start - a.start);
+    let lastStart = source.length + 1;
+    let result = source;
+    for (const edit of ordered) {
+      if (!Number.isInteger(edit.start) || !Number.isInteger(edit.end) || edit.start < 0 || edit.end < edit.start || edit.end > source.length) {
+        throw new Error('مواضع تعديل غير صالحة.');
+      }
+      if (edit.end > lastStart) throw new Error('تعديلات متداخلة؛ أُوقف التصدير لحماية الملف.');
+      if (source.slice(edit.start, edit.end) !== edit.original) throw new Error('تغير النص الأصلي أو أصبحت مواضع التعديل قديمة.');
+      result = result.slice(0, edit.start) + edit.replacement + result.slice(edit.end);
+      lastStart = edit.start;
+    }
+    return result;
+  }
+
+  function validateArchiveEntry({ count, compressedSize, uncompressedSize, totalUncompressed }) {
+    if (count > MAX_ENTRIES) throw new Error(`الأرشيف يحتوي على عدد ملفات أكبر من الحد الآمن (${MAX_ENTRIES}).`);
+    if (uncompressedSize > MAX_ENTRY_BYTES) throw new Error('أحد الملفات أكبر من الحد الآمن 64 MiB.');
+    if (totalUncompressed + uncompressedSize > MAX_TOTAL_BYTES) throw new Error('الحجم الإجمالي بعد فك الضغط يتجاوز 512 MiB.');
+    if (uncompressedSize > 1024 * 1024 && (compressedSize === 0 || uncompressedSize / compressedSize > MAX_COMPRESSION_RATIO)) {
+      throw new Error('نسبة ضغط الملف مرتفعة بشكل غير آمن؛ احتمال وجود ZIP bomb.');
+    }
+    return true;
+  }
+
+  function renameEnglishTableToArabic(source, targetCode) {
+    var code = (targetCode || 'AR').toUpperCase();
+    return source.replace(/(^[ \t]*)([A-Za-z_][A-Za-z0-9_]*)_EN(?=[ \t]*=)/gm, '$1$2_' + code);
+  }
+
+  const api = {
+    MAX_ENTRIES, MAX_ENTRY_BYTES, MAX_TOTAL_BYTES, MAX_COMPRESSION_RATIO,
+    isTranslatePath, isLanguageMetadataFile, isArabicTranslatePath,
+    getArabicTranslatePath, getTranslationKey,
+    applySpanEdits, validateArchiveEntry, renameEnglishTableToArabic
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.PZTranslatorCoreV03 = api;
+  if (typeof window !== 'undefined') window.PZTranslatorCoreV03 = api;
+})(typeof globalThis !== 'undefined' ? globalThis : (typeof window !== 'undefined' ? window : this));
+
+</script><script>
+/* bundled: translator_core_v04.js */
+/* AI Mod Translator V0.4 - conservative extractors for PZ mod text formats. */
+(function(root){'use strict';
+  const V03=root.PZTranslatorCoreV03 || (typeof require==='function' ? require('./translator_core_v03.js') : null);
+  if(!V03) throw new Error('translator_core_v03.js must load first');
+  const TEXT_EXT=/\.(lua|txt|json|xml|ini|cfg|csv|info|properties)$/i;
+  const SKIP_VALUE=/^(?:true|false|null|undefined|none|nil|\d+(?:\.\d+)?|0x[\da-f]+)$/i;
+  const TECH_KEY=/(?:^|[_.-])(?:id|guid|uuid|path|file|module|texture|sprite|sound|model|module|require|class|type|version|script|event|key|code|icon|font|anim|animation|tile|recipe|itemid|internal)(?:$|[_.-])/i;
+  const TECH_VALUE=/^(?:https?:\/\/|www\.|[\w.-]+\.(?:png|jpe?g|dds|ogg|wav|lua|txt|xml|json)|[A-Za-z0-9_./\\-]+\.(?:png|dds|ogg|wav|lua|txt)|[A-Za-z0-9_./\\-]{2,}\/)/i;
+  function looksTranslatable(value,key,path){
+    const s=String(value).trim(); if(!s||s.length>12000||SKIP_VALUE.test(s)||(!/[A-Za-z]/.test(s)&&/[\u0600-\u06ff]/.test(s)))return false;
+    if(TECH_KEY.test(String(key||''))||TECH_VALUE.test(s))return false;
+    if(/^\$?[A-Z][A-Z0-9_.-]{2,}$/.test(s)&&!/[\s]/.test(s))return false;
+    if(/^[-_./\\A-Za-z0-9]+$/.test(s)&&!/[\s]/.test(s)&&(/[_.\\/]/.test(s)||s.length>28))return false;
+    if(/^\{\{?[\w. -]+\}\}?$/.test(s))return false;
+    return /[A-Za-z\u0600-\u06ff]/.test(s);
+  }
+  function luaTokens(src){
+    const out=[];let i=0;
+    while(i<src.length){
+      if(src.startsWith('--',i)){const m=src.slice(i).match(/^--\[(=*)\[/);if(m){const close=']'+m[1]+']',e=src.indexOf(close,i+m[0].length);if(e<0)throw Error('Lua long comment is not closed');i=e+close.length;}else{const e=src.indexOf('\n',i);i=e<0?src.length:e+1;}continue;}
+      const q=src[i];if(q==='"'||q==="'"){const start=i++;let val='',closed=false;while(i<src.length){let c=src[i++];if(c===q){closed=true;break;}if(c==='\\'){if(i>=src.length)break;const n=src[i++],map={n:'\n',r:'\r',t:'\t',a:'\x07',b:'\b',f:'\f',v:'\v','\\':'\\','"':'"',"'":"'"};if(n==='\n')val+='\n';else if(n==='\r'){if(src[i]==='\n')i++;val+='\n';}else if(/[0-9]/.test(n)){let d=n;while(d.length<3&&/[0-9]/.test(src[i]||''))d+=src[i++];val+=String.fromCharCode(Number(d));}else if(n==='z'){while(i<src.length&&/\s/.test(src[i]))i++;}else if(n==='x'&&/^[\da-fA-F]{2}$/.test(src.slice(i,i+2))){val+=String.fromCharCode(parseInt(src.slice(i,i+2),16));i+=2;}else if(n==='u'&&src[i]==='{'){const e=src.indexOf('}',i+1);if(e<0)throw Error('Invalid Lua unicode escape');val+=String.fromCodePoint(parseInt(src.slice(i+1,e),16));i=e+1;}else val+=Object.prototype.hasOwnProperty.call(map,n)?map[n]:n;}else val+=c;}
+        if(!closed)throw Error('Lua string is not closed');out.push({start,end:i,value:val,raw:src.slice(start,i),format:'lua-short',quote:q});continue;}
+      const m=src.slice(i).match(/^\[(=*)\[/);if(m){const start=i,close=']'+m[1]+']',body=i+m[0].length,e=src.indexOf(close,body);if(e<0)throw Error('Lua long string is not closed');let value=src.slice(body,e);if(value.startsWith('\n'))value=value.slice(1);out.push({start,end:e+close.length,value,raw:src.slice(start,e+close.length),format:'lua-long',eq:m[1]});i=e+close.length;continue;}i++;
+    }return out;
+  }
+  function luaEligible(src,t,path){
+    const p=path.replace(/\\/g,'/');if(/\/Translate\//i.test('/'+p)||/Translate/i.test(p)){const line=src.slice(src.lastIndexOf('\n',t.start-1)+1,t.start);const km=line.match(/([\w.-]+)\s*=\s*$/);return /=\s*$/.test(line)&&looksTranslatable(t.value,km?km[1]:'',path);}
+    const before=src.slice(Math.max(0,t.start-220),t.start);
+    const userFacing=/(?:description|displayName|tooltip|title|message|text|Say|setText|setTooltip)\s*(?:=\s*|\([^)]*)$|:(?:Say|say)\s*\([^)]*$/i.test(before);
+    const excluded=/(?:require|import|include|Events?\.[\w.]+|getText)\s*\([^)]*$/i.test(before)||/(?:print|warn|error|assert)\s*\([^)]*$/i.test(before);
+    return userFacing&&!excluded&&looksTranslatable(t.value,'',path);
+  }
+  function jsonStrings(src){
+    const out=[];let i=0;while(i<src.length){if(src[i]!=='"'){i++;continue;}const start=i++;let esc=false;while(i<src.length){const c=src[i++];if(esc){esc=false;continue;}if(c==='\\'){esc=true;continue;}if(c==='"')break;}if(src[i-1]!=='"')throw Error('JSON string is not closed');const raw=src.slice(start,i);let value;try{value=JSON.parse(raw);}catch(_){continue;}let j=start-1;while(j>=0&&/\s/.test(src[j]))j--;if(src[j]!==':')continue;let k=j-1;while(k>=0&&/\s/.test(src[k]))k--;if(src[k]!=='"')continue;let ke=k-1,esc2=false;while(ke>=0){if(esc2){esc2=false;ke--;continue;}if(src[ke]==='\\'){esc2=true;ke--;continue;}if(src[ke]==='"')break;ke--;}let key='';try{key=JSON.parse(src.slice(ke,k+1));}catch(_){}if(looksTranslatable(value,key,''))out.push({start,end:i,value,raw,format:'json',key});}
+    return out;
+  }
+  function decodeXml(s){return s.replace(/&#x([\da-f]+);/gi,(_,h)=>String.fromCodePoint(parseInt(h,16))).replace(/&#(\d+);/g,(_,d)=>String.fromCodePoint(+d)).replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');}
+  function encodeXml(s,quote){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(quote==='"'?/"/g:/'/g,quote==='"'?'&quot;':'&apos;');}
+  function xmlStrings(src){const out=[];let m;const tagRe=/<[^>]*>/g;let last=0;while((m=tagRe.exec(src))){if(m.index>last){const raw=src.slice(last,m.index),value=decodeXml(raw);if(looksTranslatable(value,'','xml'))out.push({start:last,end:m.index,value,raw,format:'xml-text'});}const tag=m[0],base=m.index;const attr=/([\w:.-]+)\s*=\s*(["'])([\s\S]*?)\2/g;let a;while((a=attr.exec(tag))){const key=a[1],q=a[2],rawVal=a[3];if(/^(?:id|name|type|class|src|href|path|file|texture|sprite|key|version)$/i.test(key))continue;const value=decodeXml(rawVal);if(looksTranslatable(value,key,'xml')){const start=base+a.index+a[0].indexOf(q)+1;out.push({start,end:start+rawVal.length,value,raw:rawVal,format:'xml-attr',quote:q,key});}}last=tagRe.lastIndex;}if(last<src.length){const raw=src.slice(last),value=decodeXml(raw);if(looksTranslatable(value,'','xml'))out.push({start:last,end:src.length,value,raw,format:'xml-text'});}return out;}
+  function iniStrings(src,path){const out=[];let offset=0;const lines=src.match(/[^\n]*\n|[^\n]+/g)||[];for(const line of lines){const m=/^(\s*)([^#;\s][^=:]*?)(\s*[=:]\s*)(.*?)(\r?\n)?$/.exec(line);if(m){const key=m[2].trim(),value=m[4];if(/\.info$/i.test(path||'')&&/^name$/i.test(key)&&!/[\s]/.test(value)) {offset+=line.length;continue;}const start=offset+m[1].length+m[2].length+m[3].length;if(looksTranslatable(value,key,''))out.push({start,end:start+value.length,value,raw:value,format:'plain',key});}offset+=line.length;}return out;}
+  function csvStrings(src){const out=[];let i=0,row=0,col=0;while(i<src.length){const start=i;let value='',raw='',quoted=src[i]==='"';if(quoted){i++;while(i<src.length){if(src[i]==='"'&&src[i+1]==='"'){value+='"';i+=2;continue;}if(src[i]==='"'){i++;break;}value+=src[i++];}const end=i;raw=src.slice(start,end);if(row>0&&col>0&&looksTranslatable(value,'', 'csv'))out.push({start,end,value,raw,format:'csv-quoted',quote:'"',row,col});if(src[i]===','){i++;col++;}else if(src[i]==='\r'||src[i]==='\n'){if(src[i]==='\r'&&src[i+1]==='\n')i+=2;else i++;row++;col=0;}else if(i<src.length){while(i<src.length&&src[i]!==','&&src[i]!=='\n'&&src[i]!=='\r')i++;if(src[i]===','){i++;col++;}else{if(src[i]==='\r'&&src[i+1]==='\n')i+=2;else if(i<src.length)i++;row++;col=0;}}}else{while(i<src.length&&src[i]!==','&&src[i]!=='\n'&&src[i]!=='\r')i++;const end=i;value=src.slice(start,end).trim();const lead=src.slice(start,end).length-src.slice(start,end).trimStart().length;const trail=src.slice(start,end).trimEnd().length;if(row>0&&col>0&&looksTranslatable(value,'','csv'))out.push({start:start+lead,end:start+trail,value,raw:src.slice(start+lead,start+trail),format:'plain',row,col});if(src[i]===','){i++;col++;}else{if(src[i]==='\r'&&src[i+1]==='\n')i+=2;else if(i<src.length)i++;row++;col=0;}}}return out;}
+  function decodeModBytes(bytes){try{return new TextDecoder('utf-8',{fatal:true}).decode(bytes).replace(/^\uFEFF/,'');}catch(_){try{return new TextDecoder('windows-1252').decode(bytes).replace(/^\uFEFF/,'');}catch(__){let s='';for(let i=0;i<bytes.length;i++)s+=String.fromCharCode(bytes[i]);return s.replace(/^\uFEFF/,'');}}}
+  function extractFile(path,bytes){if(!TEXT_EXT.test(path))return[];const norm='/'+String(path).replace(/\\/g,'/');if(V03.isLanguageMetadataFile(norm)||V03.isArabicTranslatePath(norm))return[];const src=decodeModBytes(bytes);const ext=(path.split('.').pop()||'').toLowerCase();let tokens=[];if(ext==='lua'||(ext==='txt'&&/Translate/i.test(path))){tokens=luaTokens(src).filter(t=>luaEligible(src,t,path));}else if(ext==='json'){tokens=jsonStrings(src);}else if(ext==='xml'){tokens=xmlStrings(src);}else if(ext==='ini'||ext==='cfg'||ext==='info'||ext==='properties'){tokens=iniStrings(src,path);}else if(ext==='csv'){tokens=csvStrings(src);}return tokens.map((t,n)=>({...t,id:path+'#'+t.start,path,source:t.value,translated:'',kind:ext==='lua'?'Lua':/Translate/i.test(path)?'Translate':ext.toUpperCase(),originalText:src}));}
+  function encodeTranslation(item,value){switch(item.format){case'lua-short':return item.quote+String(value).replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/\r/g,'\\r').replace(/\t/g,'\\t').replace(new RegExp(item.quote,'g'),'\\'+item.quote)+item.quote;case'lua-long':{let level=0;while(String(value).includes(']'+ '='.repeat(level)+']'))level++;const eq='='.repeat(level);return '['+eq+'['+(String(value).startsWith('\n')?'\n':'')+value+']'+eq+']';}case'json':return JSON.stringify(String(value));case'xml-attr':return encodeXml(value,item.quote);case'xml-text':return encodeXml(value,'');case'csv-quoted':return '"'+String(value).replace(/"/g,'""')+'"';default:return String(value);}}
+  function applyEdits(source,items){const edits=items.map(x=>({start:x.start,end:x.end,original:x.raw,replacement:encodeTranslation(x,x.translated)})).sort((a,b)=>b.start-a.start);let last=source.length+1,result=source;for(const e of edits){if(e.end>last)throw Error('Overlapping edits in '+((items[0]&&items[0].path)||'file'));if(source.slice(e.start,e.end)!==e.original)throw Error('Stale source span in '+((items[0]&&items[0].path)||'file'));result=result.slice(0,e.start)+e.replacement+result.slice(e.end);last=e.start;}return result;}
+  const api={VERSION:'0.4.0',TEXT_EXT,looksTranslatable,luaTokens,extractFile,encodeTranslation,applyEdits,decodeModBytes};
+  if(typeof module!=='undefined'&&module.exports)module.exports=api;root.PZTranslatorCoreV04=api;if(typeof window!=='undefined')window.PZTranslatorCoreV04=api;
+})(typeof globalThis!=='undefined'?globalThis:(typeof window!=='undefined'?window:this));
+
+</script><script>
+/* bundled: translator_core_v05.js */
+/* AI Mod Translator V0.5 - PZ localization audit + glossary. */
+(function(root){'use strict';
+ function parseTranslateKeys(source){
+  const keys=new Set(),text=String(source).replace(/^\uFEFF/,'');
+  const re=/^\s*([A-Za-z_][\w.-]*)\s*=/gm;let m;
+  while((m=re.exec(text))){const lineStart=text.lastIndexOf('\n',m.index-1)+1;const prefix=text.slice(lineStart,m.index);if(/^\s*--/.test(prefix))continue;keys.add(m[1]);}
+  return keys;
+ }
+ function longBracket(src,i){const m=src.slice(i).match(/^\[(=*)\[/);if(!m)return null;const close=']'+m[1]+']',body=i+m[0].length,end=src.indexOf(close,body);return {end:end<0?src.length:end+close.length,body,endBody:end,closed:end>=0};}
+ function quoted(src,i){const q=src[i];let j=i+1,value='';while(j<src.length){const c=src[j++];if(c===q)return {end:j,value,closed:true};if(c==='\\'&&j<src.length){const n=src[j++],map={n:'\n',r:'\r',t:'\t','\\':'\\','"':'"',"'":"'"};value+=Object.prototype.hasOwnProperty.call(map,n)?map[n]:n;}else value+=c;}return {end:src.length,value,closed:false};}
+ function scanGetTextCalls(source,path=''){
+  const src=String(source),out=[];let i=0;
+  while(i<src.length){
+   if(src.startsWith('--',i)){const lb=longBracket(src,i+2);if(lb){i=lb.end;}else{const e=src.indexOf('\n',i+2);i=e<0?src.length:e+1;}continue;}
+   if(src[i]==='"'||src[i]==="'"){const s=quoted(src,i);i=s.end;continue;}
+   if(src[i]==='['){const lb=longBracket(src,i);if(lb){i=lb.end;continue;}}
+   if(/[A-Za-z_]/.test(src[i])){const start=i++;while(i<src.length&&/[\w]/.test(src[i]))i++;const word=src.slice(start,i);if(word!=='getText')continue;
+    let p=i;while(/\s/.test(src[p]||''))p++;if(src[p]!=='(')continue;p++;while(/\s/.test(src[p]||''))p++;
+    if(src[p]!=='"'&&src[p]!=="'")continue;const arg=quoted(src,p);if(arg.closed){let after=arg.end;while(/\s/.test(src[after]||''))after++;if(src[after]===')'){const line=src.slice(0,start).split('\n').length;out.push({key:arg.value,path,line,offset:start});}}
+    i=Math.max(i,arg.end);continue;
+   }
+   i++;
+  }
+  return out;
+ }
+ function decodeAuditBytes(content){if(typeof content==='string')return content;if(root.PZTranslatorCoreV04&&root.PZTranslatorCoreV04.decodeModBytes)return root.PZTranslatorCoreV04.decodeModBytes(content);try{return new TextDecoder('utf-8',{fatal:true}).decode(content);}catch(_){try{return new TextDecoder('windows-1252').decode(content);}catch(__){let s='';for(let i=0;i<content.length;i++)s+=String.fromCharCode(content[i]);return s;}}}
+ function auditLocalization(files){
+  const keys=new Set(),refs=[];
+  for(const f of files){const path=String(f.path).replace(/\\/g,'/');if(/(?:^|\/)Translate\/EN\//i.test(path)){const src=decodeAuditBytes(f.content);for(const k of parseTranslateKeys(src))keys.add(k);}}
+  for(const f of files){if(!/\.lua$/i.test(f.path))continue;const src=decodeAuditBytes(f.content);refs.push(...scanGetTextCalls(src,f.path));}
+  const missing=refs.filter(x=>!keys.has(x.key));return {translationKeyCount:keys.size,referenceCount:refs.length,missingCount:missing.length,foundCount:refs.length-missing.length,missing,keys:[...keys].sort()};
+ }
+ function normalizeGlossary(input){const entries=Array.isArray(input)?input:Object.entries(input||{}).map(([source,target])=>({source,target}));const out=[],seen=new Set();for(const e of entries){const source=String(e&&e.source!=null?e.source:'').trim(),target=String(e&&e.target!=null?e.target:'').trim();if(!source||!target)continue;const k=source.toLocaleLowerCase();if(seen.has(k))continue;seen.add(k);out.push({source,target});}return out;}
+ function buildWordRegex(escaped){try{return new RegExp('(^|[^\\p{L}\\p{N}_])('+escaped+')(?=$|[^\\p{L}\\p{N}_])','giu');}catch(_){return new RegExp('(^|[^A-Za-z0-9_\\u0600-\\u06FF])('+escaped+')(?=$|[^A-Za-z0-9_\\u0600-\\u06FF])','gi');}}
+ function applyGlossary(items,glossary,options={}){const entries=normalizeGlossary(glossary).sort((a,b)=>b.source.length-a.source.length);let count=0;for(const item of items){if(item.translated&&item.translated.trim())continue;let target=String(item.source),changed=false;for(const e of entries){if(options.exact===false){const escaped=e.source.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');const re=buildWordRegex(escaped);if(re.test(target)){re.lastIndex=0;target=target.replace(re,(_,a)=>a+e.target);changed=true;}}else if(target===e.source){target=e.target;changed=true;break;}}if(changed){item.translated=target;count++;}}return count;}
+ const api={VERSION:'0.5.1',parseTranslateKeys,scanGetTextCalls,auditLocalization,normalizeGlossary,applyGlossary};if(typeof module!=='undefined'&&module.exports)module.exports=api;root.PZTranslatorCoreV05=api;if(typeof window!=='undefined')window.PZTranslatorCoreV05=api;
+})(typeof globalThis!=='undefined'?globalThis:(typeof window!=='undefined'?window:this));
+
+</script><script>
+/* bundled: translator_core_v06.js */
+/* AI Mod Translator V0.6 - contextual linguistic translation QA report. */
+(function(root){'use strict';
+ const TOKEN=/(?:%(?:\d+\$)?[+#0\- ]*(?:\d+|\*)?(?:\.(?:\d+|\*))?[sdifouxXcFeEgGaA]|\\[nrt]|\\u[0-9a-fA-F]{4}|\\x[0-9a-fA-F]{2}|\{\d+\}|\{[A-Za-z_][\w.-]*\}|<\/?[A-Za-z_][A-Za-z0-9_=:.,#\-]*>)/g;
+ const ALLOWED_TECH=new Set(['project','zomboid','steam','workshop','lua','json','xml','csv','txt','ini','fps','gps','usb','hud','npc','rpg','pvp','pve','ui','ok','hp','xp','mp','sp','km','kg','ml','vs','mod','id','rgb','ak','mp5','ar','en']);
+ function tokens(s){return (String(s).match(TOKEN)||[]).sort();}
+ function hasArabic(s){return /[\u0600-\u06ff\u0750-\u077f\u08a0-\u08ff]/.test(String(s));}
+ function detectLiteralOrOrderJs(src,dst,path){
+  var sl=String(src||'').trim().toLowerCase(),d=String(dst||'').trim(),pl=String(path||'').toLowerCase();
+  if(!d)return null;
+  if(/(?:^|\s)(?:أنت|أنا|هو|هي|نحن|هم)\s+جداً\s+[\u0600-\u06FF]+|^جداً\s+[\u0600-\u06FF]+/.test(d))return 'ترتيب كلمات غير طبيعي (تقديم «جداً» على الصفة).';
+  if(/(?:متعب|منهك|ثقيل|بطيء|جداً|لا يستطيع)\s+إلى\s+(?:تشغيل|ركض|فتح|أكل|شرب|حمل|قتال)/.test(d))return 'ترجمة حرفية لعبارة (too ... to ...) باستخدام «إلى» بدلاً من الصياغة العربية السليمة.';
+  if(sl.indexOf('run')>=0&&sl.indexOf('script')<0&&sl.indexOf('command')<0&&d.indexOf('تشغيل')>=0)return 'ترجمة غير سياقية لكلمة run بـ «تشغيل» بدلاً من «الركض».';
+  if(sl.indexOf('press ')===0&&(d.indexOf('صحافة')===0||d.indexOf(' الصحافة ')>=0))return 'ترجمة حرفية خاطئة لكلمة Press بـ «صحافة» بدلاً من «اضغط».';
+  if(sl.indexOf('from the bag')>=0&&(d.indexOf('خذ العناصر')>=0||d.indexOf('أخذ العناصر')>=0))return 'صياغة آلية حرفية («خذ العناصر»)؛ الأفضل «أخرج الأغراض».';
+  if(sl.indexOf('magazine')>=0&&(pl.indexOf('weapon')>=0||pl.indexOf('gun')>=0||pl.indexOf('ammo')>=0||sl.indexOf('ammo')>=0||sl.indexOf('reload')>=0)&&(d.indexOf('مجلة')>=0||d.indexOf('المجلة')>=0))return 'ترجمة غير مناسبة لسياق الأسلحة («مجلة» بدلاً من «مخزن ذخيرة»).';
+  if(sl.indexOf('inventory')>=0&&(d.indexOf('قائمة الجرد')>=0||d.indexOf('الجرد')>=0))return 'مصطلح غير موحد: استعمل «المخزون» بدلاً من «الجرد».';
+  return null;
+ }
+ function detectLeftoverEnglishJs(dst){
+  var cleaned=String(dst||'').replace(TOKEN,' ').replace(/https?:\/\/\S+/g,' ');
+  var m=cleaned.match(/[A-Za-z]{2,}/g)||[];
+  var out=[];
+  for(var i=0;i<m.length;i++){var w=m[i];if(!ALLOWED_TECH.has(w.toLowerCase())&&!/^[A-Z0-9]{2,5}$/.test(w)&&out.indexOf(w)<0)out.push(w);}
+  return out;
+ }
+ function detectGrammarOrGarbledJs(dst,src){
+  var d=String(dst||'').trim(),s=String(src||'').trim();
+  if(!d)return null;
+  if(/\[?\s*PH_\s*\d+\s*\]?|PZ_9182_SEP|\uFFFD/.test(d))return {code:'INCOMPREHENSIBLE_GARBLED',message:'تسربت رموز محمية مكسورة أو ترميز تالف داخل النص المترجم.'};
+  if(/\?{3,}/.test(d)&&!/\?{3,}/.test(s))return {code:'INCOMPREHENSIBLE_GARBLED',message:'ظهور علامات استفهام متكررة (???) بدلاً من الحروف العربية؛ راجع الترميز أو المحرك.'};
+  if(/[\u200B-\u200D\uFEFF\u00AD]/.test(d))return {code:'INCOMPREHENSIBLE_GARBLED',message:'توجد محارف مخفية تقطع اتصال الحروف داخل الترجمة.'};
+  if(/(?:^|\s)[\u0621-\u064A](?:\s+[\u0621-\u064A]){2,}(?=$|\s|[.،!؟:])/.test(d))return {code:'INCOMPREHENSIBLE_GARBLED',message:'حروف عربية منفصلة بمسافات غير طبيعية بين الحرف والآخر.'};
+  if(/[\u0600-\u06FF][A-Za-z]+[\u0600-\u06FF]|[A-Za-z]+[\u0600-\u06FF]+[A-Za-z]+/.test(d))return {code:'INCOMPREHENSIBLE_GARBLED',message:'تداخل حروف عربية وإنجليزية داخل الكلمة الواحدة.'};
+  if(/(?:^|\s)(?:في|من|إلى|على|عن|مع)\s*[.،!؟]\s*$/.test(d))return {code:'GRAMMAR_OR_SPELLING',message:'تنتهي الجملة بحرف جر مقطوع قبل علامة الترقيم.'};
+  if(/[؟?!]{3,}|\.{4,}|،،+/.test(d))return {code:'GRAMMAR_OR_SPELLING',message:'علامات ترقيم مكررة أو غير منسقة.'};
+  if(/[\u0629][\u0621-\u064A]/.test(d))return {code:'GRAMMAR_OR_SPELLING',message:'خطأ إملائي: تاء مربوطة في وسط الكلمة.'};
+  return null;
+ }
+ function inspectSingle(x){
+  var out=[];var add=function(code,severity,message){out.push({id:x.id,path:x.path,source:x.source,translated:x.translated||'',code:code,severity:severity,message:message});};
+  var src=String(x.source||''),dst=String(x.translated||'').trim();
+  if(!dst){add('EMPTY','error','لا توجد ترجمة.');return out;}
+  if(dst===src.trim())add('UNCHANGED','warning','الترجمة مطابقة للنص الأصلي.');
+  if(!hasArabic(dst))add('NO_ARABIC','warning','لا يحتوي النص المترجم على أحرف عربية.');
+  if(JSON.stringify(tokens(src))!==JSON.stringify(tokens(dst)))add('PLACEHOLDER_MISMATCH','error','المتغيرات والرموز المحمية لا تطابق الأصل.');
+  var gram=detectGrammarOrGarbledJs(dst,src);if(gram)add(gram.code,'warning',gram.message);
+  var lit=detectLiteralOrOrderJs(src,dst,x.path);if(lit)add('LITERAL_OR_BAD_ORDER','warning',lit);
+  if(hasArabic(dst)){var leftEn=detectLeftoverEnglishJs(dst);if(leftEn.length)add('LEFTOVER_ENGLISH','warning','كلمات إنجليزية غير مترجمة: '+leftEn.slice(0,3).join(', '));}
+  if(src.length>=12&&dst.length>Math.max(80,src.length*4))add('LENGTH_OUTLIER','warning','الترجمة أطول بكثير من النص الأصلي؛ راجعها.');
+  var sp=/[.!?:…]$/.exec(src.trim()),dp=/[.!?:…؟،؛]$/.exec(dst);if(sp&&!dp)add('PUNCTUATION_MISMATCH','warning','نقص علامة ترقيم ختامية مقارنة بالنص الأصلي.');
+  if(/(?:^|\s)([^\s.,!?;:()[\]"'؟،]{2,})\s+\1(?=$|\s|[.,!?;:()[\]"'؟،])/i.test(dst))add('REPEATED_WORD','warning','يوجد تكرار كلمة متتالية داخل الترجمة.');
+  return out;
+ }
+ function evaluateEntryQuality(x){
+  var issues=inspectSingle(x);
+  var blocking=null;
+  for(var i=0;i<issues.length;i++){if(issues[i].severity==='error'||issues[i].severity==='warning'){blocking=issues[i];break;}}
+  return {passed:!blocking,primaryReason:blocking?blocking.message:null,issues:issues};
+ }
+ function inspect(items){
+  const issues=[];const add=(item,code,severity,message)=>issues.push({id:item.id,path:item.path,source:item.source,translated:item.translated||'',code,severity,message});
+  const translated=items.filter(x=>String(x.translated||'').trim());
+  for(const x of items){var single=inspectSingle(x);for(var si=0;si<single.length;si++)issues.push(single[si]);}
+  const bySource=new Map();for(const x of translated){const s=String(x.source||'').trim().toLocaleLowerCase();if(s.length<3)continue;if(!bySource.has(s))bySource.set(s,[]);bySource.get(s).push(x);}
+  for(const group of bySource.values()){const distinctTr=new Set(group.map(x=>String(x.translated).trim()));if(group.length>1&&distinctTr.size>1)for(const x of group)add(x,'TERMINOLOGY_INCONSISTENCY','warning','المصطلح نفسه مترجم بصيغ مختلفة؛ يُفضّل توحيده.');}
+  const byTarget=new Map();for(const x of translated){const t=String(x.translated).trim().toLocaleLowerCase();if(!t)continue;if(!byTarget.has(t))byTarget.set(t,[]);byTarget.get(t).push(x);}
+  for(const group of byTarget.values()){const distinct=new Set(group.map(x=>String(x.source).trim()));if(group.length>1&&distinct.size>1)for(const x of group)add(x,'DUPLICATE_TARGET','info','الترجمة نفسها مستخدمة لأكثر من نص أصلي؛ قد يكون ذلك صحيحاً أو يحتاج مراجعة.');}
+  const counts={};for(const i of issues)counts[i.code]=(counts[i.code]||0)+1;
+  return {version:'0.6.2',total:items.length,translated:translated.length,pending:items.length-translated.length,issueCount:issues.length,errorCount:issues.filter(x=>x.severity==='error').length,warningCount:issues.filter(x=>x.severity==='warning').length,infoCount:issues.filter(x=>x.severity==='info').length,counts,issues};
+ }
+ const api={VERSION:'0.6.2',tokens,hasArabic,detectLiteralOrOrderJs,detectLeftoverEnglishJs,detectGrammarOrGarbledJs,evaluateEntryQuality,inspect};if(typeof module!=='undefined'&&module.exports)module.exports=api;root.PZTranslatorCoreV06=api;if(typeof window!=='undefined')window.PZTranslatorCoreV06=api;
+})(typeof globalThis!=='undefined'?globalThis:(typeof window!=='undefined'?window:this));
+
+</script><script>
+/* bundled: translator_core_v07.js */
+/* AI Mod Translator V0.7 - safe merge of existing Project Zomboid AR Translate tables. */
+(function(root){'use strict';
+ const V04=root.PZTranslatorCoreV04||(typeof window!=='undefined'&&window.PZTranslatorCoreV04)||(typeof require==='function'?require('./translator_core_v04.js'):null);
+ if(!V04)throw new Error('translator_core_v04.js must load first');
+ function readEntries(source){
+  const src=String(source),tokens=V04.luaTokens(src),entries=new Map();
+  for(const t of tokens){
+   const lineStart=src.lastIndexOf('\n',t.start-1)+1;
+   const prefix=src.slice(lineStart,t.start);
+   const m=/(?:^\s*|[,{]\s*)([A-Za-z_][A-Za-z0-9_.]*)\s*=\s*$/.exec(prefix);
+   if(!m)continue;
+   entries.set(m[1],{key:m[1],value:t.value,start:t.start,end:t.end,raw:t.raw,quote:t.quote||'"',format:t.format});
+  }
+  return entries;
+ }
+ function findTableClose(source,targetCode){
+  const code=(targetCode||'AR').toUpperCase();
+  const src=String(source),re=new RegExp('\\b[A-Za-z_][A-Za-z0-9_]*_'+code+'\\s*=\\s*\\{'),m=re.exec(src);
+  if(!m)throw new Error('لم أجد بداية جدول _'+code+'.');
+  const open=m.index+m[0].lastIndexOf('{'),tokens=V04.luaTokens(src),starts=new Map(tokens.map(t=>[t.start,t.end]));
+  let depth=1,i=open+1;
+  while(i<src.length){
+   if(starts.has(i)){i=starts.get(i);continue;}
+   if(src.startsWith('--',i)){
+    const long=src.slice(i+2).match(/^\[(=*)\[/);
+    if(long){const close=']'+long[1]+']',body=i+2+long[0].length,end=src.indexOf(close,body);if(end<0)throw new Error('تعليق Lua طويل غير مغلق.');i=end+close.length;}
+    else{const end=src.indexOf('\n',i+2);i=end<0?src.length:end+1;}
+    continue;
+   }
+   if(src[i]==='{')depth++;else if(src[i]==='}'&&--depth===0)return i;
+   i++;
+  }
+  throw new Error('جدول '+code+' غير مكتمل؛ لم أجد القوس الختامي.');
+ }
+ function mergeArabicTranslate(existingArabic,incomingTranslated,targetCode){
+  const code=(targetCode||'AR').toUpperCase();
+  const tableRe=new RegExp('\\b[A-Za-z_][A-Za-z0-9_]*_'+code+'\\s*=\\s*\\{');
+  let target=String(existingArabic),incoming=String(incomingTranslated);
+  if(!target.trim())throw new Error('ملف Translate/'+code+' الموجود فارغ أو غير صالح.');
+  if(!tableRe.test(target))throw new Error('لم أتعرف على جدول Lua باسم ينتهي بـ _'+code+'؛ أوقفت الدمج للحفاظ على الملف.');
+  if(!tableRe.test(incoming))throw new Error('الملف الجديد لا يحتوي جدول _'+code+' صالحاً.');
+  const srcEntries=readEntries(incoming),dstEntries=readEntries(target);
+  if(!srcEntries.size)throw new Error('لم أعثر على مفاتيح ترجمة قابلة للدمج في الملف الجديد.');
+  const edits=[],added=[];
+  for(const [key,entry] of srcEntries){
+   const old=dstEntries.get(key);
+   if(old){edits.push({start:old.start,end:old.end,original:old.raw,replacement:V04.encodeTranslation(old,entry.value)});}
+   else added.push({key,value:entry.value});
+  }
+  edits.sort((a,b)=>b.start-a.start);let last=target.length+1;
+  for(const e of edits){if(e.end>last||target.slice(e.start,e.end)!==e.original)throw new Error('تعارض مواضع أثناء دمج ملف '+code+'؛ لم يتم حفظ أي تعديل.');target=target.slice(0,e.start)+e.replacement+target.slice(e.end);last=e.start;}
+  if(added.length){
+   const close=findTableClose(target,code);
+   const indent=(target.match(/\n([ \t]+)[A-Za-z_][\w.]*\s*=/)||[])[1]||'    ';
+   const newline=target.includes('\r\n')?'\r\n':'\n';
+   const before=target.slice(0,close),needsComma= /[^,\s]\s*$/.test(before);
+   const rows=added.map(x=>indent+x.key+' = '+V04.encodeTranslation(srcEntries.get(x.key),x.value)+',').join(newline);
+   target=before+(needsComma?',':'')+newline+rows+newline+target.slice(close);
+  }
+  return {content:target,updated:edits.length,added:added.length,retained:Math.max(0,dstEntries.size-edits.length),total:dstEntries.size+added.length};
+ }
+ const api={VERSION:'0.7.1',readEntries,findTableClose,mergeArabicTranslate};
+ if(typeof module!=='undefined'&&module.exports)module.exports=api;
+ root.PZTranslatorCoreV07=api;if(typeof window!=='undefined')window.PZTranslatorCoreV07=api;
+})(typeof globalThis!=='undefined'?globalThis:(typeof window!=='undefined'?window:this));
+
+</script>
+<script>
+'use strict';
+if(!window.PZTranslatorCoreV03||!window.PZTranslatorCoreV04||!window.PZTranslatorCoreV05||!window.PZTranslatorCoreV06||!window.PZTranslatorCoreV07){document.addEventListener('DOMContentLoaded',()=>{const s=document.getElementById('status');if(s){s.className='status err';s.textContent='تعذر تحميل محركات البرنامج. استخدم ملف HTML المستقل V0.7.1.';}});}
+/* AI Mod Translator V0.8 - pre-export validation. */
+(function(root){'use strict';
+ function validateLua(src){
+  const s=String(src),stack=[];let i=0;const pairs={')':'(',']':'[','}':'{'};
+  while(i<s.length){
+   if(s.startsWith('--',i)){const m=s.slice(i).match(/^--\[(=*)\[/);if(m){const close=']'+m[1]+']',e=s.indexOf(close,i+m[0].length);if(e<0)throw Error('تعليق Lua طويل غير مغلق');i=e+close.length;}else{const e=s.indexOf('\n',i);i=e<0?s.length:e+1;}continue;}
+   const q=s[i];if(q==='"'||q==="'"){const start=i++;let closed=false;while(i<s.length){const c=s[i++];if(c==='\\'){if(i<s.length)i++;continue;}if(c===q){closed=true;break;}}if(!closed)throw Error('سلسلة Lua غير مغلقة عند '+start);continue;}
+   const long=s.slice(i).match(/^\[(=*)\[/);if(long){const close=']'+long[1]+']',e=s.indexOf(close,i+long[0].length);if(e<0)throw Error('سلسلة Lua طويلة غير مغلقة');i=e+close.length;continue;}
+   if('([{'.includes(q))stack.push({c:q,at:i});else if(')]}'.includes(q)){const top=stack.pop();if(!top||top.c!==pairs[q])throw Error('أقواس Lua غير متطابقة عند '+i);}i++;
+  }
+  if(stack.length)throw Error('قوس Lua غير مغلق: '+stack[stack.length-1].c+' عند '+stack[stack.length-1].at);
+  return {valid:true,format:'lua'};
+ }
+ function validateText(path,bytes,decode){
+  const ext=(String(path).split('.').pop()||'').toLowerCase();
+  if(!/\.(lua|json|xml|txt|ini|cfg|info|properties|csv)$/i.test(path))return {valid:true,skipped:true,reason:'binary-or-unsupported'};
+  if(bytes&&bytes.length>=3&&bytes[0]===0xEF&&bytes[1]===0xBB&&bytes[2]===0xBF)return {valid:false,format:ext,error:'يحتوي UTF-8 BOM؛ اللعبة تتطلب UTF-8 بدون BOM'};
+  let text;try{text=decode(bytes);}catch(e){return {valid:false,format:ext,error:'UTF-8 غير صالح'};}
+  if(text.indexOf('\uFFFD')>=0)return {valid:false,format:ext,error:'يحتوي محارف ترميز تالفة (\\uFFFD)'};
+  try{
+   if(ext==='json')JSON.parse(text);
+   else if(/(?:^|\/)Translate\/[A-Za-z]{2,3}\/language\.txt$/i.test(String(path).replace(/\\/g,'/'))){
+    if(!/^\s*text\s*=\s*\S+/mi.test(text)||!/^\s*charset\s*=\s*UTF-8\b/mi.test(text))throw Error('ملف language.txt غير مكتمل (يجب text = Arabic و charset = UTF-8)');
+   }
+   else if(ext==='lua'||(ext==='txt'&&/Translate/i.test(path)))validateLua(text);
+   else if(ext==='xml'){
+    if(typeof DOMParser!=='undefined'){const doc=new DOMParser().parseFromString(text,'application/xml');if(doc.getElementsByTagName('parsererror').length)throw Error('XML غير صالح');}
+    else if(/<[^>]*$/.test(text))throw Error('وسم XML غير مكتمل');
+   }
+   return {valid:true,format:ext};
+  }catch(e){return {valid:false,format:ext,error:e.message||'فشل التحقق'};}
+ }
+ function validateArchive(entries,decode){
+  const errors=[],checked=[];const seen=new Set();
+  for(const [path,bytes] of entries){if(seen.has(path)){errors.push({path,error:'مسار مكرر'});continue;}seen.add(path);const r=validateText(path,bytes,decode);if(!r.valid)errors.push({path,error:r.error});else if(!r.skipped)checked.push(path);}
+  return {valid:errors.length===0,files:entries.length,checked:checked.length,errors};
+ }
+ const api={VERSION:'0.8.0',validateLua,validateText,validateArchive};
+ if(typeof module!=='undefined'&&module.exports)module.exports=api;root.PZTranslatorCoreV08=api;if(typeof window!=='undefined')window.PZTranslatorCoreV08=api;
+})(typeof globalThis!=='undefined'?globalThis:(typeof window!=='undefined'?window:this));
+
+const ZIP_DEFAULTS={MAX_ENTRIES:10000,MAX_ENTRY_BYTES:64*1024*1024,MAX_TOTAL_BYTES:512*1024*1024,MAX_COMPRESSION_RATIO:200,validateArchiveEntry:function(opts){var c=opts&&opts.count||0,cs=opts&&opts.compressedSize||0,us=opts&&opts.uncompressedSize||0,tot=opts&&opts.totalUncompressed||0;if(c>ZIP_DEFAULTS.MAX_ENTRIES)throw new Error('الأرشيف يحتوي على عدد ملفات أكبر من الحد الآمن ('+ZIP_DEFAULTS.MAX_ENTRIES+').');if(us>ZIP_DEFAULTS.MAX_ENTRY_BYTES)throw new Error('أحد الملفات أكبر من الحد الآمن 64 MiB.');if(tot+us>ZIP_DEFAULTS.MAX_TOTAL_BYTES)throw new Error('الحجم الإجمالي بعد فك الضغط يتجاوز 512 MiB.');if(us>1024*1024&&(cs===0||us/cs>ZIP_DEFAULTS.MAX_COMPRESSION_RATIO))throw new Error('نسبة ضغط الملف مرتفعة بشكل غير آمن؛ احتمال وجود ZIP bomb.');return true;}};
+function getCore03(){return (typeof window!=='undefined'&&window.PZTranslatorCoreV03)||(typeof globalThis!=='undefined'&&globalThis.PZTranslatorCoreV03)||ZIP_DEFAULTS;}
+function getCore04(){return (typeof window!=='undefined'&&window.PZTranslatorCoreV04)||(typeof globalThis!=='undefined'&&globalThis.PZTranslatorCoreV04);}
+function getCore05(){return (typeof window!=='undefined'&&window.PZTranslatorCoreV05)||(typeof globalThis!=='undefined'&&globalThis.PZTranslatorCoreV05);}
+function getCore06(){return (typeof window!=='undefined'&&window.PZTranslatorCoreV06)||(typeof globalThis!=='undefined'&&globalThis.PZTranslatorCoreV06);}
+function getCore07(){return (typeof window!=='undefined'&&window.PZTranslatorCoreV07)||(typeof globalThis!=='undefined'&&globalThis.PZTranslatorCoreV07);}
+function getCore08(){return (typeof window!=='undefined'&&window.PZTranslatorCoreV08)||(typeof globalThis!=='undefined'&&globalThis.PZTranslatorCoreV08);}
+const Core08=getCore08();const Core=getCore03();const Core04=getCore04();const Core05=getCore05();const Core06=getCore06();const Core07=getCore07();let lastQualityReport=null;
+const $=id=>document.getElementById(id);let archive=new Map(),items=[],loadedName='mod.zip';
+function setStatus(msg,kind=''){const el=$('status');if(el){el.textContent=msg;el.className='status '+kind;}}
+function u16(v,o){return v.getUint16(o,true)}function u32(v,o){return v.getUint32(o,true)}
+function u64(v,o){const lo=v.getUint32(o,true),hi=v.getUint32(o+4,true);return hi*4294967296+lo;}
+function safePath(p){p=String(p).replace(/\\/g,'/');if(!p||p.startsWith('/')||/^[A-Za-z]:/.test(p)||p.split('/').includes('..')||p.includes('\0'))throw Error('مسار غير آمن داخل ZIP: '+p);const cleaned=p.split('/').filter(s=>s&&s!=='.').join('/');if(!cleaned)throw Error('مسار فارغ داخل ZIP.');return cleaned;}
+const crcTable=(()=>{let t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=(c&1)?(0xedb88320^(c>>>1)):(c>>>1);t[n]=c>>>0}return t})();
+function crc32(bytes){let c=0xffffffff;for(let i=0;i<bytes.length;i++)c=crcTable[(c^bytes[i])&255]^(c>>>8);return (c^0xffffffff)>>>0}
+/* Pure-JS RFC 1951 deflate-raw fallback for Android WebView / HTML-to-APK builders lacking DecompressionStream */
+const inflateRawJs=(function(){
+  const LBASE=new Uint16Array([3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258]);
+  const LEXT=new Uint8Array([0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0]);
+  const DBASE=new Uint16Array([1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577]);
+  const DEXT=new Uint8Array([0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13]);
+  const CLORD=new Uint8Array([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15]);
+  function buildTree(lengths,count){
+    let maxBits=0;for(let i=0;i<count;i++)if(lengths[i]>maxBits)maxBits=lengths[i];
+    if(maxBits===0)return {counts:new Int32Array(1),symbols:new Int32Array(0)};
+    const counts=new Int32Array(maxBits+1),offs=new Int32Array(maxBits+1);
+    for(let i=0;i<count;i++)counts[lengths[i]]++;
+    counts[0]=0;
+    for(let b=1;b<=maxBits;b++)offs[b]=offs[b-1]+counts[b-1];
+    const symbols=new Int32Array(count);
+    for(let s=0;s<count;s++){const len=lengths[s];if(len!==0)symbols[offs[len]++]=s;}
+    return {counts,symbols,maxBits};
+  }
+  const FIX_LIT=(()=>{const l=new Uint8Array(288);for(let i=0;i<=143;i++)l[i]=8;for(let i=144;i<=255;i++)l[i]=9;for(let i=256;i<=279;i++)l[i]=7;for(let i=280;i<=287;i++)l[i]=8;return buildTree(l,288);})();
+  const FIX_DIST=(()=>{const l=new Uint8Array(32);for(let i=0;i<32;i++)l[i]=5;return buildTree(l,32);})();
+  return function(src,expectedLen){
+    let pos=0,bitBuf=0,bitCnt=0;
+    function bits(n){while(bitCnt<n){if(pos>=src.length)throw Error('بيانات DEFLATE مقطوعة');bitBuf|=src[pos++]<<bitCnt;bitCnt+=8;}const v=bitBuf&((1<<n)-1);bitBuf>>>=n;bitCnt-=n;return v;}
+    function align(){bitBuf=0;bitCnt=0;}
+    function dec(tree){let code=0,first=0,index=0;for(let len=1;len<=tree.maxBits;len++){code|=bits(1);const c=tree.counts[len];if(code-c<first)return tree.symbols[index+(code-first)];index+=c;first=(first+c)<<1;code<<=1;}throw Error('رمز Huffman غير صالح في ZIP');}
+    let out=new Uint8Array(expectedLen>0?expectedLen:1024),outPos=0;
+    function ensure(n){if(outPos+n<=out.length)return;let cap=out.length*2;while(cap<outPos+n)cap*=2;const next=new Uint8Array(cap);next.set(out.subarray(0,outPos));out=next;}
+    let bfinal=0;
+    do{
+      bfinal=bits(1);const btype=bits(2);
+      if(btype===0){align();if(pos+4>src.length)throw Error('كتلة stored مقطوعة');const len=src[pos]|(src[pos+1]<<8),nlen=src[pos+2]|(src[pos+3]<<8);pos+=4;if((len^0xffff)!==nlen)throw Error('طول كتلة stored غير متطابق');if(pos+len>src.length)throw Error('بيانات stored ناقصة');ensure(len);out.set(src.subarray(pos,pos+len),outPos);outPos+=len;pos+=len;}
+      else if(btype===1||btype===2){
+        let litTree=FIX_LIT,distTree=FIX_DIST;
+        if(btype===2){
+          const hlit=bits(5)+257,hdist=bits(5)+1,hclen=bits(4)+4;
+          const clLens=new Uint8Array(19);for(let i=0;i<hclen;i++)clLens[CLORD[i]]=bits(3);
+          const clTree=buildTree(clLens,19);const all=new Uint8Array(hlit+hdist);let idx=0;
+          while(idx<hlit+hdist){const s=dec(clTree);if(s<16){all[idx++]=s;}else if(s===16){const r=bits(2)+3,v=idx>0?all[idx-1]:0;for(let k=0;k<r;k++)all[idx++]=v;}else if(s===17){const r=bits(3)+3;for(let k=0;k<r;k++)all[idx++]=0;}else{const r=bits(7)+11;for(let k=0;k<r;k++)all[idx++]=0;}}
+          litTree=buildTree(all.subarray(0,hlit),hlit);distTree=buildTree(all.subarray(hlit),hdist);
+        }
+        while(true){const sym=dec(litTree);if(sym<256){ensure(1);out[outPos++]=sym;}else if(sym===256){break;}else{const li=sym-257,length=LBASE[li]+bits(LEXT[li]),di=dec(distTree),dist=DBASE[di]+bits(DEXT[di]);ensure(length);for(let k=0;k<length;k++){out[outPos]=out[outPos-dist];outPos++;}}}
+      }else throw Error('نوع ضغط DEFLATE غير صالح: '+btype);
+    }while(!bfinal);
+    return out.subarray(0,outPos);
+  };
+})();
+async function inflateRaw(bytes,expectedLen){
+  if(typeof DecompressionStream!=='undefined'){
+    try{const ds=new DecompressionStream('deflate-raw');const stream=new Blob([bytes]).stream().pipeThrough(ds);return new Uint8Array(await new Response(stream).arrayBuffer());}catch(_){}
+  }
+  return inflateRawJs(bytes,expectedLen||0);
+}
+async function unzip(buffer){
+  const core=getCore03();
+  const maxEntries=core&&typeof core.MAX_ENTRIES==='number'?core.MAX_ENTRIES:ZIP_DEFAULTS.MAX_ENTRIES;
+  const validateFn=core&&typeof core.validateArchiveEntry==='function'?core.validateArchiveEntry:ZIP_DEFAULTS.validateArchiveEntry;
+  const b=new Uint8Array(buffer),v=new DataView(buffer);
+  if(b.length<22)throw Error('الملف صغير جداً ولا يطابق صيغة ZIP.');
+  let e=-1;for(let p=b.length-22;p>=Math.max(0,b.length-65557);p--)if(u32(v,p)===0x06054b50){e=p;break;}
+  if(e<0)throw Error('توقيع ZIP (EOCD) غير موجود؛ تأكد أن الملف أرشيف ZIP صالح.');
+  if(u16(v,e+4)||u16(v,e+6))throw Error('أرشيفات ZIP متعددة الأجزاء غير مدعومة.');
+  let count=u16(v,e+10),cdSize=u32(v,e+12),cdOff=u32(v,e+16);
+  if(count===0xffff||cdOff===0xffffffff||cdSize===0xffffffff){
+    const loc=e-20;
+    if(loc>=0&&u32(v,loc)===0x07064b50){
+      const z64Off=u64(v,loc+8);
+      if(z64Off+56<=b.length&&u32(v,z64Off)===0x06064b50){
+        count=u64(v,z64Off+32);cdSize=u64(v,z64Off+40);cdOff=u64(v,z64Off+48);
+      }else throw Error('ترويسة ZIP64 تالفة أو غير مكتملة.');
+    }else throw Error('ملف ZIP64 يفتقد محدد End of Central Directory.');
+  }
+  if(count>maxEntries)throw Error('عدد الملفات ('+count+') يتجاوز الحد الآمن ('+maxEntries+').');
+  if(cdOff+cdSize>b.length)throw Error('Central directory يتجاوز حجم الملف.');
+  let p=cdOff,out=new Map(),totalUncompressed=0;
+  for(let i=0;i<count;i++){
+    if(p+46>cdOff+cdSize)throw Error('Central directory مقطوع عند الفهرس '+i+'.');
+    if(u32(v,p)!==0x02014b50)throw Error('Central directory entry غير صالح عند الفهرس '+i+'.');
+    const flags=u16(v,p+8),method=u16(v,p+10),crc=u32(v,p+16);
+    let cs=u32(v,p+20),us=u32(v,p+24),off=u32(v,p+42);
+    const nl=u16(v,p+28),el=u16(v,p+30),cl=u16(v,p+32);
+    if(p+46+nl+el+cl>cdOff+cdSize)throw Error('بيانات الإدخال تتجاوز حدود Central directory.');
+    if(flags&1)throw Error('الأرشيف مشفر بكلمة مرور ولا يمكن فتحه.');
+    if(cs===0xffffffff||us===0xffffffff||off===0xffffffff){
+      let ep=p+46+nl,eEnd=ep+el;
+      while(ep+4<=eEnd){
+        const tag=u16(v,ep),sz=u16(v,ep+2);let dp=ep+4;
+        if(tag===0x0001){if(us===0xffffffff&&dp+8<=ep+4+sz){us=u64(v,dp);dp+=8;}if(cs===0xffffffff&&dp+8<=ep+4+sz){cs=u64(v,dp);dp+=8;}if(off===0xffffffff&&dp+8<=ep+4+sz){off=u64(v,dp);}}
+        ep+=4+sz;
+      }
+    }
+    let name;
+    try{name=new TextDecoder((flags&0x800)?'utf-8':'windows-1252').decode(b.slice(p+46,p+46+nl));}
+    catch(_){name=new TextDecoder('utf-8').decode(b.slice(p+46,p+46+nl));}
+    p+=46+nl+el+cl;
+    if(/[\\/]$/.test(name)||!String(name).replace(/[\\/.]/g,'').trim())continue;
+    const path=safePath(name);
+    if(out.has(path))continue;
+    validateFn({count:out.size+1,compressedSize:cs,uncompressedSize:us,totalUncompressed});
+    totalUncompressed+=us;
+    if(off+30>b.length||u32(v,off)!==0x04034b50)throw Error('Local header غير صالح للملف: '+path);
+    const localNameLen=u16(v,off+26),localExtraLen=u16(v,off+28),start=off+30+localNameLen+localExtraLen;
+    if(start+cs>b.length)throw Error('بيانات الملف تتجاوز نهاية الأرشيف: '+path);
+    const packed=b.slice(start,start+cs);
+    let data=method===0?packed:method===8?await inflateRaw(packed,us):null;
+    if(!data)throw Error('طريقة ضغط غير مدعومة ('+method+') للملف: '+path);
+    if(data.length!==us||crc32(data)!==crc)throw Error('فشل التحقق من CRC32 للملف: '+path);
+    out.set(path,data);
+  }
+  if(!out.size)throw Error('الأرشيف لا يحتوي أي ملفات قابلة للقراءة.');
+  return out;
+}
+function decodeUtf8(bytes){const fn=getCore04();if(fn&&fn.decodeModBytes)return fn.decodeModBytes(bytes);try{return new TextDecoder('utf-8',{fatal:true}).decode(bytes).replace(/^\uFEFF/,'');}catch(_){return new TextDecoder('windows-1252').decode(bytes).replace(/^\uFEFF/,'');}}
+function archiveKey(){const parts=[...archive.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([p,b])=>p+'\0'+crc32(b).toString(16)+'\0'+b.length).join('\n');return 'aimtdemo:v03:'+crc32(new TextEncoder().encode(parts)).toString(16)}
+function saveTranslations(){if(!archive.size)return;try{const values={};for(const x of items){if(x.translated||x.status==='FAILED'||x.status==='NEEDS_REVIEW'){values[x.id]={t:x.translated||'',s:x.status||'',e:x.lastError||''};}}localStorage.setItem(archiveKey(),JSON.stringify(values));$('saveState').textContent='حُفظت التعديلات محلياً';}catch(e){$('saveState').textContent='تعذر الحفظ المحلي (قد تكون مساحة المتصفح ممتلئة)';}}
+function restoreTranslations(){try{const raw=localStorage.getItem(archiveKey());if(!raw)return 0;const values=JSON.parse(raw);let n=0;for(const x of items){var v=values[x.id];if(typeof v==='string'){x.translated=v;n++;}else if(v&&typeof v==='object'){x.translated=typeof v.t==='string'?v.t:'';x.status=v.s||'';x.lastError=v.e||'';if(x.translated)n++;}}return n;}catch(e){return 0;}}
+function protectedTokens(s){return (String(s).match(/%(?:\d+\$)?[+#0\- ]*(?:\d+|\*)?(?:\.(?:\d+|\*))?[sdifouxXcFeEgGaA]|\\[nrt]|\\u[0-9a-fA-F]{4}|\\x[0-9a-fA-F]{2}|\{\d+\}|\{[A-Za-z_][\w.-]*\}/g)||[]).sort()}
+function placeholderMismatch(x){return JSON.stringify(protectedTokens(x.source))!==JSON.stringify(protectedTokens(x.translated))}
+function luaTokens(src){let a=[],i=0;while(i<src.length){if(src.startsWith('--',i)){let lb=src.slice(i).match(/^--\[(=*)\[/);if(lb){const close=']'+lb[1]+']',s=i+lb[0].length,e=src.indexOf(close,s);if(e<0)throw Error('تعليق Lua طويل غير مغلق');i=e+close.length}else{let e=src.indexOf('\n',i);i=e<0?src.length:e+1}continue}if(src[i]==='"'||src[i]==="'"){const q=src[i],start=i++;let val='',closed=false;while(i<src.length){let c=src[i++];if(c===q){closed=true;break}if(c==='\\'){if(i>=src.length)break;let n=src[i++];const map={n:'\n',r:'\r',t:'\t',a:'\x07',b:'\b',f:'\f',v:'\v','\\':'\\','"':'"',"'":"'"};if(n==='\n')val+='\n';else if(n==='\r'){if(src[i]==='\n')i++;val+='\n'}else if(/[0-9]/.test(n)){let digits=n;while(digits.length<3&&/[0-9]/.test(src[i]||''))digits+=src[i++];val+=String.fromCharCode(Number(digits))}else if(n==='z'){while(/\s/.test(src[i]||'')&&i<src.length)i++}else val+=Object.prototype.hasOwnProperty.call(map,n)?map[n]:n}else val+=c}if(!closed)throw Error('سلسلة Lua غير مغلقة عند الموضع '+start);a.push({start,end:i,value:val,raw:src.slice(start,i),quote:q});continue}const open=src.slice(i).match(/^\[(=*)\[/);if(open){const start=i,close=']'+open[1]+']',s=i+open[0].length,e=src.indexOf(close,s);if(e<0)throw Error('Long bracket غير مغلق');let val=src.slice(s,e);if(val.startsWith('\n'))val=val.slice(1);a.push({start,end:e+close.length,value:val,raw:src.slice(start,e+close.length),long:true});i=e+close.length;continue}i++}return a}
+function shouldInclude(src,t,path){const before=src.slice(Math.max(0,t.start-160),t.start);const isTranslate=/\/Translate\//i.test('/'+path.replace(/\\/g,'/'))||/Translate/i.test(path);if(isTranslate)return /=\s*$/.test(before);return /(?:description|displayName|tooltip|title|message|text|Say)\s*\([^)]*$/.test(before)||/(?:description|displayName|tooltip|title|message|text)\s*=\s*$/.test(before)||/:(?:Say|say)\s*\([^)]*$/.test(before)}
+function extract(path,bytes){const c04=getCore04();if(!c04)throw Error('وحدة استخراج النصوص (V04) غير محملة.');return c04.extractFile(path,bytes)}
+function itemMemoryKey(x,occ){return JSON.stringify([x.path||'',x.kind||'',x.source||'',occ||0]);}
+function memoryRows(){const counts=new Map(),rows=[];for(const x of items){const base=JSON.stringify([x.path||'',x.kind||'',x.source||'']);const n=counts.get(base)||0;counts.set(base,n+1);rows.push({key:itemMemoryKey(x,n),path:x.path,kind:x.kind,source:x.source,translation:x.translated||''});}return rows;}
+function downloadJson(name,obj){const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);}
+function refreshFileFilter(){const sel=$('fileFilter');if(!sel)return;const old=sel.value,paths=[...new Set(items.map(x=>x.path))].sort();sel.innerHTML='<option value="">كل الملفات ('+paths.length+')</option>';for(const p of paths){const o=document.createElement('option');o.value=p;o.textContent=p;sel.append(o);}if(paths.includes(old))sel.value=old;}
+function importTranslationMemory(data){if(!data||data.format!=='PZ-TRANSLATION-MEMORY'||!Array.isArray(data.entries))throw Error('صيغة ذاكرة الترجمات غير معروفة.');const map=new Map(data.entries.filter(r=>r&&typeof r.key==='string'&&typeof r.translation==='string').map(r=>[r.key,r.translation]));const rows=memoryRows();let applied=0,ignored=0;for(let i=0;i<items.length;i++){const val=map.get(rows[i].key);if(typeof val==='string'&&val.trim()){if(!items[i].translated||items[i].translated===val){items[i].translated=val;applied++;}else ignored++;}}render();updateStats();saveTranslations();return {applied,ignored,available:map.size};}
+$('exportMemoryBtn').addEventListener('click',()=>{if(!items.length)return;const entries=memoryRows().filter(r=>r.translation.trim());downloadJson('PZ_Translation_Memory.json',{format:'PZ-TRANSLATION-MEMORY',version:1,createdAt:new Date().toISOString(),archive:loadedName,entries});$('memoryStatus').textContent='تم تصدير '+entries.length+' ترجمة. احتفظ بالملف كنسخة احتياطية.';});
+$('importMemoryFile').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text()),r=importTranslationMemory(data);$('memoryStatus').className='status ok';$('memoryStatus').textContent=`تم استيراد ${r.applied} ترجمة. تم تجاهل ${r.ignored} تعارضاً للحفاظ على الترجمات الحالية. عناصر الذاكرة: ${r.available}.`; }catch(err){$('memoryStatus').className='status err';$('memoryStatus').textContent='فشل استيراد الذاكرة: '+err.message;}e.target.value='';});
+function hasArabicChars(s){return /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFE70-\uFEFF]/.test(String(s||''));}
+function hasLatinWords(s){return /[A-Za-z]{2,}/.test(String(s||'').replace(/<[^>]+>|%[\d$]*[sdif]|\{\d+\}/g,''));}
+const SHAPER_MAP={0x0621:[0xFE80,null,null,null],0x0622:[0xFE81,0xFE82,null,null],0x0623:[0xFE83,0xFE84,null,null],0x0624:[0xFE85,0xFE86,null,null],0x0625:[0xFE87,0xFE88,null,null],0x0626:[0xFE89,0xFE8A,0xFE8B,0xFE8C],0x0627:[0xFE8D,0xFE8E,null,null],0x0628:[0xFE8F,0xFE90,0xFE91,0xFE92],0x0629:[0xFE93,0xFE94,null,null],0x062A:[0xFE95,0xFE96,0xFE97,0xFE98],0x062B:[0xFE99,0xFE9A,0xFE9B,0xFE9C],0x062C:[0xFE9D,0xFE9E,0xFE9F,0xFEA0],0x062D:[0xFEA1,0xFEA2,0xFEA3,0xFEA4],0x062E:[0xFEA5,0xFEA6,0xFEA7,0xFEA8],0x062F:[0xFEA9,0xFEAA,null,null],0x0630:[0xFEAB,0xFEAC,null,null],0x0631:[0xFEAD,0xFEAE,null,null],0x0632:[0xFEAF,0xFEB0,null,null],0x0633:[0xFEB1,0xFEB2,0xFEB3,0xFEB4],0x0634:[0xFEB5,0xFEB6,0xFEB7,0xFEB8],0x0635:[0xFEB9,0xFEBA,0xFEBB,0xFEBC],0x0636:[0xFEBD,0xFEBE,0xFEBF,0xFEC0],0x0637:[0xFEC1,0xFEC2,0xFEC3,0xFEC4],0x0638:[0xFEC5,0xFEC6,0xFEC7,0xFEC8],0x0639:[0xFEC9,0xFECA,0xFECB,0xFECC],0x063A:[0xFECD,0xFECE,0xFECF,0xFED0],0x0641:[0xFED1,0xFED2,0xFED3,0xFED4],0x0642:[0xFED5,0xFED6,0xFED7,0xFED8],0x0643:[0xFED9,0xFEDA,0xFEDB,0xFEDC],0x0644:[0xFEDD,0xFEDE,0xFEDF,0xFEE0],0x0645:[0xFEE1,0xFEE2,0xFEE3,0xFEE4],0x0646:[0xFEE5,0xFEE6,0xFEE7,0xFEE8],0x0647:[0xFEE9,0xFEEA,0xFEEB,0xFEEC],0x0648:[0xFEED,0xFEEE,null,null],0x0649:[0xFEEF,0xFEF0,null,null],0x064A:[0xFEF1,0xFEF2,0xFEF3,0xFEF4]};
+function isTransparentMark(c){return (c>=0x064B&&c<=0x065F)||c===0x0670||c===0x0640;}
+function canJoinNext(code){var f=SHAPER_MAP[code];return !!(f&&(f[2]||f[3]));}
+function canJoinPrev(code){var f=SHAPER_MAP[code];return !!(f&&f[1]);}
+function shapeArabicText(input){
+  var arr=Array.from(String(input||'')),out=[];
+  for(var i=0;i<arr.length;i++){
+    var ch=arr[i],code=ch.charCodeAt(0);
+    if(!SHAPER_MAP[code]){out.push(ch);continue;}
+    var prev=null,j=i-1;while(j>=0&&isTransparentMark(arr[j].charCodeAt(0)))j--;if(j>=0)prev=arr[j].charCodeAt(0);
+    var next=null,k=i+1;while(k<arr.length&&isTransparentMark(arr[k].charCodeAt(0)))k++;if(k<arr.length)next=arr[k].charCodeAt(0);
+    var pJoin=prev!==null&&canJoinNext(prev),nJoin=next!==null&&canJoinPrev(next);
+    if(code===0x0644&&(next===0x0622||next===0x0623||next===0x0625||next===0x0627)){
+      var ligIso=next===0x0622?0xFEF5:next===0x0623?0xFEF7:next===0x0625?0xFEF9:0xFEFB;
+      out.push(String.fromCharCode(pJoin?ligIso+1:ligIso));i=k;continue;
+    }
+    var forms=SHAPER_MAP[code],chosen=forms[0];
+    if(pJoin&&nJoin&&forms[3])chosen=forms[3];
+    else if(pJoin&&forms[1])chosen=forms[1];
+    else if(nJoin&&forms[2])chosen=forms[2];
+    out.push(String.fromCharCode(chosen));
+  }
+  return out.join('');
+}
+function visualRtlForPz(input){
+  return String(input||'').split('\n').map(function(line){
+    var segs=line.match(/(?:%[0-9$]*[sdifouxX]|\{[0-9A-Za-z_]+\}|<[^>]+>|[A-Za-z0-9._:/\\-]+|[^\S\n]+|[\u0600-\u06FF\uFE70-\uFEFF]+)/g)||[line];
+    if(!segs.some(hasArabicChars))return line;
+    var out=[],i=segs.length-1;
+    while(i>=0){
+      var s=segs[i];
+      if(hasArabicChars(s)){out.push(Array.from(shapeArabicText(s)).reverse().join(''));i--;}
+      else{out.push(s);i--;}
+    }
+    return out.join('');
+  }).join('\n');
+}
+function parseModInfoFromArchive(arch){
+  var info={name:'',id:'',version:''};
+  arch.forEach(function(bytes,p){
+    if(/(?:^|\/)mod\.info$/i.test(p)){
+      var txt=decodeUtf8(bytes);
+      txt.split(/\r?\n/).forEach(function(l){
+        var idx=l.indexOf('=');if(idx<0)return;
+        var k=l.slice(0,idx).trim().toLowerCase(),v=l.slice(idx+1).trim();
+        if(k==='name'&&!info.name)info.name=v;
+        if(k==='id'&&!info.id)info.id=v;
+        if((k==='modversion'||k==='version')&&!info.version)info.version=v;
+      });
+    }
+  });
+  return info;
+}
+var undoStack=[];
+function pushUndo(item,prevText){undoStack.push({item:item,prevText:prevText,nextText:item.translated});if(undoStack.length>80)undoStack.shift();if($('undoBtn'))$('undoBtn').disabled=!undoStack.length;}
+var sideBySideMode=false,selectedSet=new Set();
+function classifyReviewItem(x){
+  var tr=String(x.translated||'').trim();
+  var qa=Core06&&typeof Core06.evaluateEntryQuality==='function'?Core06.evaluateEntryQuality(x):{passed:!placeholderMismatch(x),primaryReason:placeholderMismatch(x)?'اختلاف الرموز المحمية':null,issues:[]};
+  if(x.status==='FAILED'&&!tr)return {bucket:'failed',qa:qa,reason:x.lastError||'تعذر الاتصال بمحرك الترجمة'};
+  if(!tr)return {bucket:'pending',qa:qa,reason:x.lastError||''};
+  if(x.status==='NEEDS_REVIEW'||!qa.passed)return {bucket:'mismatch',qa:qa,reason:qa.primaryReason||x.lastError||'تحتاج إلى مراجعة لغوية'};
+  return {bucket:'done',qa:qa,reason:''};
+}
+function bindReviewBoxEvents(){
+  var ids=['boxSuccess','boxFailed','boxUntranslated','boxReview'];
+  for(var i=0;i<ids.length;i++){
+    (function(el){
+      if(!el)return;
+      el.addEventListener('click',function(){
+        var targetBucket=el.getAttribute('data-bucket');
+        var sel=$('statusFilter');
+        if(sel){sel.value=(sel.value===targetBucket)?'all':targetBucket;render();updateStats();}
+      });
+    })($(ids[i]));
+  }
+}
+bindReviewBoxEvents();
+function render(){
+  const q=$('search').value.trim().toLowerCase(),filter=$('statusFilter').value,file=($('fileFilter')&&$('fileFilter').value)||'';
+  const box=$('entries');
+  const srcCounts=new Map();items.forEach(function(it){var k=it.source.trim();srcCounts.set(k,(srcCounts.get(k)||0)+1);});
+  const classified=items.map(function(x){return {item:x,info:classifyReviewItem(x)};});
+  const visible=classified.filter(function(row){
+    const x=row.item,info=row.info;
+    const fileMatch=!file||x.path===file;
+    const textMatch=!q||(x.source+' '+(x.translated||'')+' '+x.path+' '+(info.reason||'')).toLowerCase().includes(q);
+    const done=!!String(x.translated||'').trim();
+    const isAr=done&&hasArabicChars(x.translated)&&!hasLatinWords(x.translated);
+    const isEn=!hasArabicChars(done?x.translated:x.source)&&hasLatinWords(done?x.translated:x.source);
+    const isDup=(srcCounts.get(x.source.trim())||0)>1;
+    if(!fileMatch||!textMatch)return false;
+    if(filter==='pending')return info.bucket==='pending';
+    if(filter==='failed')return info.bucket==='failed';
+    if(filter==='en_only')return isEn;
+    if(filter==='ar_only')return isAr;
+    if(filter==='done')return info.bucket==='done';
+    if(filter==='duplicates')return isDup;
+    if(filter==='mismatch')return info.bucket==='mismatch';
+    return true;
+  });
+  var boxEls=[$('boxSuccess'),$('boxFailed'),$('boxUntranslated'),$('boxReview')];
+  for(var bi=0;bi<boxEls.length;bi++){
+    if(boxEls[bi]){
+      var bVal=boxEls[bi].getAttribute('data-bucket');
+      boxEls[bi].classList.toggle('active',filter===bVal);
+    }
+  }
+  if(!visible.length){box.className='empty entriesScroll';box.textContent=items.length?'لا توجد نتائج في هذه الفئة.':'لم نعثر على نصوص مناسبة.';return;}
+  box.className='entriesScroll';box.innerHTML='';
+  for(var idx=0;idx<visible.length;idx++){(function(row){
+    const x=row.item,info=row.info;
+    const el=document.createElement('article');el.className='entry'+(sideBySideMode?' sbs':'');
+    const head=document.createElement('div');head.className='entryhead';
+    const chk=document.createElement('input');chk.type='checkbox';chk.checked=selectedSet.has(x.id);
+    chk.addEventListener('change',function(){if(chk.checked)selectedSet.add(x.id);else selectedSet.delete(x.id);updateStats();});
+    const path=document.createElement('div');path.className='path';path.style.flex='1';path.textContent=x.path+' · '+x.kind;
+    const tag=document.createElement('span');tag.className='tag';
+    tag.textContent=info.bucket==='done'?'تمت بنجاح':info.bucket==='failed'?'فشلت الترجمة':info.bucket==='mismatch'?'تحتاج مراجعة':'لم تتم ترجمتها';
+    const reBtn=document.createElement('button');reBtn.className='btn secondary sm';reBtn.textContent=info.bucket==='failed'?'إعادة':'ترجمة';
+    reBtn.addEventListener('click',function(){translateSingleItem(x);});
+    head.append(chk,path,tag,reBtn);
+    const bodyWrap=document.createElement('div');bodyWrap.className='entryBody';
+    const src=document.createElement('div');src.className='source';src.textContent=x.source;
+    const ta=document.createElement('textarea');ta.placeholder='اكتب الترجمة العربية هنا…';ta.value=x.translated;
+    let lastCommitted=x.translated;
+    ta.addEventListener('change',function(){if(ta.value!==lastCommitted){pushUndo(x,lastCommitted);lastCommitted=ta.value;}});
+    ta.addEventListener('input',function(){
+      x.translated=ta.value;
+      var updatedInfo=classifyReviewItem({id:x.id,path:x.path,source:x.source,translated:x.translated,status:'',lastError:''});
+      x.status=updatedInfo.bucket==='done'?'EDITED_MANUALLY':updatedInfo.bucket==='mismatch'?'NEEDS_REVIEW':'PENDING';
+      x.lastError=updatedInfo.reason||'';
+      tag.textContent=updatedInfo.bucket==='done'?'تمت بنجاح':updatedInfo.bucket==='mismatch'?'تحتاج مراجعة':'لم تتم ترجمتها';
+      updateStats();saveTranslations();
+    });
+    bodyWrap.append(src,ta);
+    el.append(head,bodyWrap);
+    if(info.reason&&(info.bucket==='failed'||info.bucket==='mismatch')){
+      const note=document.createElement('div');
+      note.className='issueNote '+(info.bucket==='failed'?'err':'warn');
+      note.textContent=(info.bucket==='failed'?'سبب الفشل: ':'ملاحظة الجودة: ')+info.reason;
+      el.append(note);
+    }
+    box.append(el);
+  })(visible[idx]);}
+}
+function updateStats(){
+  let doneCnt=0,failCnt=0,pendCnt=0,revCnt=0;
+  for(var i=0;i<items.length;i++){
+    var b=classifyReviewItem(items[i]).bucket;
+    if(b==='done')doneCnt++;else if(b==='failed')failCnt++;else if(b==='mismatch')revCnt++;else pendCnt++;
+  }
+  const tot=items.length||0;
+  $('sFiles').textContent=archive.size;$('sLua').textContent=[...archive.keys()].filter(p=>/\.(lua|txt)$/i.test(p)).length;$('sEntries').textContent=tot;$('sDone').textContent=doneCnt;
+  if($('cntSuccess'))$('cntSuccess').textContent=doneCnt;
+  if($('cntFailed'))$('cntFailed').textContent=failCnt;
+  if($('cntUntranslated'))$('cntUntranslated').textContent=pendCnt;
+  if($('cntReview'))$('cntReview').textContent=revCnt;
+  if($('pctSuccess'))$('pctSuccess').textContent=(tot?Math.round(doneCnt*100/tot):0)+'%';
+  if($('pctFailed'))$('pctFailed').textContent=(tot?Math.round(failCnt*100/tot):0)+'%';
+  if($('pctUntranslated'))$('pctUntranslated').textContent=(tot?Math.round(pendCnt*100/tot):0)+'%';
+  if($('pctReview'))$('pctReview').textContent=(tot?Math.round(revCnt*100/tot):0)+'%';
+  const ready=archive.size>0;
+  if($('exportMemoryBtn'))$('exportMemoryBtn').disabled=!items.some(x=>x.translated&&x.translated.trim());
+  $('fillBtn').disabled=!ready||!items.length;$('clearBtn').disabled=!ready||!items.length;$('reviewBtn').disabled=!ready||!items.length;
+  if($('auditBtn'))$('auditBtn').disabled=!ready;if($('applyGlossaryBtn'))$('applyGlossaryBtn').disabled=!ready||!items.length;
+  if($('qualityBtn'))$('qualityBtn').disabled=!ready||!items.length;
+  if($('translateSelectedBtn'))$('translateSelectedBtn').disabled=!ready||!selectedSet.size;
+  const filled=items.filter(x=>x.translated.trim()).length,missing=items.length-filled,bad=items.filter(x=>x.translated.trim()&&placeholderMismatch(x)).length;
+  $('exportBtn').disabled=!ready||!filled||bad>0||(!$('allowPartial').checked&&missing>0);
+  if($('qualityExportBtn'))$('qualityExportBtn').disabled=!lastQualityReport;
+  if(typeof renderFileReportBoxes==='function')renderFileReportBoxes();
+  if(typeof updatePzLanguageProfileBox==='function')updatePzLanguageProfileBox();
+  if(typeof refreshAiButton==='function')refreshAiButton();
+}
+var fileParseErrorMap=new Map(),selectedFileOutcome=null;
+function analyzePzLanguageProfile(arch,mode){
+  var m=mode||($('pzModeSelect')?$('pzModeSelect').value:'AUTO')||'AUTO';
+  var paths=[...arch.keys()].map(function(p){return String(p).replace(/\\/g,'/');});
+  var isB42=paths.some(function(p){return /(?:^|\/)(?:42|42\.0|common)\/media\//i.test(p);});
+  var rootMap=new Map(),hasAr=false,hasArb=false,allLangs=new Set();
+  for(var i=0;i<paths.length;i++){
+    var p=paths[i];
+    if(/_ARB\.txt$/i.test(p))hasArb=true;
+    if(/_AR\.txt$/i.test(p))hasAr=true;
+    var mt=/^((?:.+\/)?Translate)\/([^/]+)(?:\/(.*))?$/i.exec(p);
+    if(!mt)continue;
+    var base=mt[1],seg=mt[2].toUpperCase(),rest=mt[3]||'';
+    if(/^[A-Z]{2,3}$/.test(seg))allLangs.add(seg);
+    if(!rootMap.has(base))rootMap.set(base,{base:base,hasArLt:false,hasArbLt:false});
+    var info=rootMap.get(base);
+    if(seg==='AR'&&rest.toLowerCase()==='language.txt')info.hasArLt=true;
+    if(seg==='ARB'&&rest.toLowerCase()==='language.txt')info.hasArbLt=true;
+    if(seg==='AR'&&rest&&rest.toLowerCase()!=='language.txt')hasAr=true;
+    if(seg==='ARB'&&rest&&rest.toLowerCase()!=='language.txt')hasArb=true;
+  }
+  var resolved=m==='FORCE_AR'?'AR':m==='FORCE_ARB'?'ARB':((hasArb&&!hasAr)?'ARB':'AR');
+  var ltTargets=[...rootMap.keys()].map(function(b){return b+'/'+resolved+'/language.txt';});
+  var summary='البنية: '+(isB42?'Build 42 / مختلط':'Build 41 قياسي')+' · جذور Translate: '+rootMap.size+' · المعيار المعتمد: '+resolved+' · اللغات: '+([...allLangs].sort().join(', ')||'غير محدد');
+  return {isBuild42:isB42,roots:[...rootMap.keys()],resolvedCode:resolved,languageTxtTargets:ltTargets,summary:summary};
+}
+function buildLanguageTxtBytes(){return new TextEncoder().encode('text = Arabic\ncharset = UTF-8\n');}
+function updatePzLanguageProfileBox(){
+  var el=$('pzProfileBox');if(!el)return;
+  if(!archive.size){el.textContent='نظام اللغة المعتمد: بانتظار استيراد المود.';return;}
+  var prof=analyzePzLanguageProfile(archive);
+  el.textContent=prof.summary+(prof.languageTxtTargets.length?'\nملفات language.txt المستهدفة: '+prof.languageTxtTargets.join(' , '):'');
+}
+if($('pzModeSelect'))$('pzModeSelect').addEventListener('change',updatePzLanguageProfileBox);
+function computeFileStatusesReport(){
+  var byPath=new Map();
+  items.forEach(function(it){if(!byPath.has(it.path))byPath.set(it.path,[]);byPath.get(it.path).push(it);});
+  var out=[];
+  archive.forEach(function(bytes,path){
+    var parseErr=fileParseErrorMap.get(path);
+    var arr=byPath.get(path)||[];
+    var extracted=arr.length,okCnt=0,failCnt=0,errCnt=0,pendCnt=0,firstFail='',firstErr='';
+    for(var i=0;i<arr.length;i++){
+      var info=classifyReviewItem(arr[i]);
+      if(info.bucket==='done')okCnt++;
+      else if(info.bucket==='failed'){failCnt++;if(!firstFail&&info.reason)firstFail=info.reason;}
+      else if(info.bucket==='mismatch'){errCnt++;if(!firstErr&&info.reason)firstErr=info.reason;}
+      else pendCnt++;
+    }
+    var outcome='skipped',detail='لا يحتوي نصوصاً قابلة للترجمة';
+    if(parseErr||errCnt>0){
+      outcome='errors';
+      detail=parseErr?('خطأ قراءة/بنية: '+parseErr):('توجد '+errCnt+' ملاحظات جودة تحتاج إصلاح: '+(firstErr||''));
+    }else if(extracted===0){
+      outcome='skipped';
+      detail=Core.isLanguageMetadataFile(path)?'ملف ربط لغة رسمي (language.txt)':Core.isArabicTranslatePath(path)?'ملف تعريب عربي موجود مسبقاً':'ملف وسائط أو نص تقني بلا نصوص للترجمة';
+    }else if(failCnt>0){
+      outcome='failed';
+      detail='فشلت ترجمة '+failCnt+' من أصل '+extracted+(firstFail?' ('+firstFail+')':'');
+    }else if(pendCnt>0){
+      outcome='incomplete';
+      detail='مترجم '+okCnt+'/'+extracted+' · يتبقى '+pendCnt+' نصاً لم يترجم بعد';
+    }else{
+      outcome='success';
+      detail='تمت ترجمة جميع النصوص ('+okCnt+'/'+extracted+') بنجاح';
+    }
+    out.push({path:path,outcome:outcome,extracted:extracted,translated:okCnt,failed:failCnt,errors:errCnt,detail:detail});
+  });
+  return out;
+}
+function renderFileReportBoxes(){
+  var statuses=computeFileStatusesReport();
+  var counts={success:0,failed:0,incomplete:0,skipped:0,errors:0};
+  statuses.forEach(function(s){counts[s.outcome]=(counts[s.outcome]||0)+1;});
+  if($('cntFileSuccess'))$('cntFileSuccess').textContent=counts.success;
+  if($('cntFileFailed'))$('cntFileFailed').textContent=counts.failed;
+  if($('cntFileIncomplete'))$('cntFileIncomplete').textContent=counts.incomplete;
+  if($('cntFileSkipped'))$('cntFileSkipped').textContent=counts.skipped;
+  if($('cntFileErrors'))$('cntFileErrors').textContent=counts.errors;
+  var btns=[$('repFileSuccess'),$('repFileFailed'),$('repFileIncomplete'),$('repFileSkipped'),$('repFileErrors')];
+  btns.forEach(function(b){if(b)b.classList.toggle('active',b.getAttribute('data-file-outcome')===selectedFileOutcome);});
+  var listEl=$('fileReportList');if(!listEl)return;
+  if(!selectedFileOutcome){listEl.innerHTML='';return;}
+  var filtered=statuses.filter(function(s){return s.outcome===selectedFileOutcome;});
+  listEl.innerHTML='';
+  if(!filtered.length){listEl.innerHTML='<div class="muted" style="padding:8px">لا توجد ملفات ضمن هذه الفئة حالياً.</div>';return;}
+  filtered.slice(0,80).forEach(function(fs){
+    var card=document.createElement('div');card.className='entry';
+    var pDiv=document.createElement('div');pDiv.className='path';pDiv.textContent=fs.path;
+    var dDiv=document.createElement('div');dDiv.className='muted';dDiv.textContent=fs.detail;
+    card.append(pDiv,dDiv);listEl.append(card);
+  });
+}
+(function(){
+  var ids=['repFileSuccess','repFileFailed','repFileIncomplete','repFileSkipped','repFileErrors'];
+  ids.forEach(function(id){
+    var el=$(id);if(!el)return;
+    el.addEventListener('click',function(){
+      var o=el.getAttribute('data-file-outcome');
+      selectedFileOutcome=(selectedFileOutcome===o)?null:o;
+      renderFileReportBoxes();
+    });
+  });
+})();
+window.PZFileReportJs={analyzePzLanguageProfile:analyzePzLanguageProfile,computeFileStatusesReport:computeFileStatusesReport};
+async function finalizeImportedArchive(name){
+  loadedName=name||'mod';items=[];selectedSet.clear();undoStack=[];fileParseErrorMap=new Map();selectedFileOutcome=null;if($('undoBtn'))$('undoBtn').disabled=true;
+  const parseErrors=[];
+  for(const [path,bytes] of archive){try{items.push(...extract(path,bytes));}catch(ex){var emsg=(ex&&ex.message?ex.message:String(ex));fileParseErrorMap.set(path,emsg);parseErrors.push(path+': '+emsg);}}
+  const mi=parseModInfoFromArchive(archive);
+  if($('modInfoBanner')){
+    var label=(mi.name||loadedName)+(mi.version?' · v'+mi.version:'')+(mi.id?' ('+mi.id+')':'');
+    $('modInfoBanner').textContent=label+' · '+($('engineSelect')?$('engineSelect').options[$('engineSelect').selectedIndex].text:'Google Translate');
+  }
+  const restored=restoreTranslations();refreshFileFilter();render();updateStats();
+  let msg='تم تحميل '+loadedName+'\nالملفات: '+archive.size+' | النصوص المستخرجة: '+items.length+' | المستعادة: '+restored;
+  if(parseErrors.length)msg+='\nتنبيه ('+parseErrors.length+' ملف): '+parseErrors.slice(0,3).join(' | ');
+  setStatus(msg,'ok');
+  $('saveState').textContent=restored?'استُعيدت الترجمات المحفوظة':'الحفظ المحلي جاهز';
+  if($('autoTranslateImport')&&$('autoTranslateImport').checked&&items.some(x=>!x.translated.trim())){
+    try{await translateWithApi();}catch(err){if($('apiStatus'))$('apiStatus').textContent='تنبيه الترجمة التلقائية: '+(err.message||err);}
+  }
+}
+async function loadArchive(file){
+  if(!file)throw Error('لم يتم اختيار ملف.');
+  setStatus('جارٍ قراءة وفك الأرشيف…');
+  let buffer;
+  try{
+    if(typeof file.arrayBuffer==='function')buffer=await file.arrayBuffer();
+    else buffer=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=()=>rej(fr.error||Error('تعذر قراءة الملف'));fr.readAsArrayBuffer(file);});
+  }catch(readErr){throw Error('تعذر قراءة بايتات الملف: '+(readErr&&readErr.message?readErr.message:readErr));}
+  archive=await unzip(buffer);
+  await finalizeImportedArchive(file.name||'mod.zip');
+}
+async function loadFolderFiles(fileList){
+  const list=Array.from(fileList||[]);if(!list.length)return;
+  setStatus('جارٍ قراءة مجلد المود والمجلدات الفرعية…');
+  archive=new Map();
+  let rootName='PZ_Mod_Folder';
+  for(const f of list){
+    var rel=(f.webkitRelativePath||f.name||'').replace(/\\/g,'/');
+    if(!rel)continue;
+    if(rel.indexOf('/')>0){rootName=rel.split('/')[0];rel=rel.slice(rootName.length+1);}
+    if(!rel)continue;
+    var buf=await f.arrayBuffer();
+    archive.set(safePath(rel),new Uint8Array(buf));
+  }
+  await finalizeImportedArchive(rootName);
+}
+const dict=new Map([['Hello survivor','مرحباً أيها الناجي'],['Press E to open','اضغط E للفتح'],['Wooden Plank','لوح خشبي'],['A sturdy wooden plank','لوح خشبي متين'],['You are too tired','أنت متعب جداً'],['Inventory','المخزون'],['Take','التقاط'],['Close','إغلاق'],['Open','فتح'],['A small first aid kit','حقيبة إسعافات أولية صغيرة'],['Welcome to the demo mod','مرحباً بك في المود التجريبي']]);
+$('zipInput').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{await loadArchive(f);}catch(err){setStatus('فشل استيراد ZIP ('+(f.name||'ZIP')+'): '+((err&&err.message)||String(err)),'err');}finally{e.target.value='';}});
+if($('folderInput'))$('folderInput').addEventListener('change',async e=>{try{await loadFolderFiles(e.target.files);}catch(err){setStatus('فشل استيراد المجلد: '+((err&&err.message)||err),'err');}finally{e.target.value='';}});
+var uiFontScale=1;
+function applyFontScale(s){uiFontScale=Math.max(0.85,Math.min(1.35,s));document.documentElement.style.setProperty('--scale',String(uiFontScale));}
+if($('fontDecBtn'))$('fontDecBtn').addEventListener('click',()=>applyFontScale(uiFontScale-0.08));
+if($('fontResetBtn'))$('fontResetBtn').addEventListener('click',()=>applyFontScale(1));
+if($('fontIncBtn'))$('fontIncBtn').addEventListener('click',()=>applyFontScale(uiFontScale+0.08));
+if($('undoBtn'))$('undoBtn').addEventListener('click',()=>{const act=undoStack.pop();if(!act)return;act.item.translated=act.prevText;render();updateStats();saveTranslations();$('undoBtn').disabled=!undoStack.length;});
+if($('sideBySideBtn'))$('sideBySideBtn').addEventListener('click',()=>{sideBySideMode=!sideBySideMode;$('sideBySideBtn').textContent=sideBySideMode?'عرض مدمج':'جنباً إلى جنب';render();});
+if($('selectAllBtn'))$('selectAllBtn').addEventListener('click',()=>{if(selectedSet.size){selectedSet.clear();}else{items.forEach(x=>selectedSet.add(x.id));}render();updateStats();});
+if($('findReplaceBtn'))$('findReplaceBtn').addEventListener('click',()=>{const q=$('findText').value,rep=$('replaceText').value;if(!q)return;let n=0;for(const x of items){if(x.translated&&x.translated.includes(q)){pushUndo(x,x.translated);x.translated=x.translated.split(q).join(rep);n++;}}render();updateStats();saveTranslations();$('memoryStatus').textContent='تم استبدال النص في '+n+' ترجمة.';});
+if($('shaperPreviewBtn'))$('shaperPreviewBtn').addEventListener('click',()=>{$('shaperPreviewOut').textContent='تشكيل متصل: '+shapeArabicText($('shaperPreviewInput').value)+'\nعرض LTR في اللعبة: '+visualRtlForPz($('shaperPreviewInput').value);});
+if($('arabicAuditBtn'))$('arabicAuditBtn').addEventListener('click',()=>{const fonts=[...archive.keys()].filter(p=>/\.(fnt|ttf|otf)$/i.test(p));const arCount=items.filter(x=>hasArabicChars(x.translated)).length;$('review').className='status ok';$('review').textContent='فحص دعم العربية باللعبة:\nنصوص عربية: '+arCount+'\nملفات الخطوط داخل المود: '+(fonts.length?fonts.join(', '):'لا توجد (يعتمد المود على خط اللعبة الافتراضي)');});
+$('sampleBtn').addEventListener('click',async()=>{try{const enc=new TextEncoder();const demo=new Map([['mod.info',enc.encode('name=AI Mod Translator Demo\nid=DemoMod\nmodversion=1.2.0\ndescription=ملف تجريبي لاختبار الترجمة\n')],['media/lua/shared/Translate/EN/IGUI_EN.txt',enc.encode('IGUI_EN = {\n    IGUI_Demo_Welcome = "Welcome to the demo mod",\n    IGUI_Demo_Inventory = "Inventory",\n    IGUI_Demo_Take = "Take",\n    IGUI_Demo_Close = "Close",\n    IGUI_Demo_Plank = "Wooden Plank",\n    IGUI_Demo_Description = "A sturdy wooden plank",\n    IGUI_Demo_Press = "Press E to open",\n}\n')],['media/lua/client/DemoMessages.lua',enc.encode('local function showDemo(player)\n    player:Say("Hello survivor")\n    local tooltip = "Press E to open"\n    local description = "A sturdy wooden plank"\n    print("debug-only-string")\nend\n')],['media/scripts/Items/DemoItems.json',enc.encode('{\n  "module": "DemoMod",\n  "displayName": "Wooden Plank",\n  "description": "A sturdy wooden plank",\n  "texture": "Item_WoodenPlank"\n}\n')],['media/ui/DemoPanel.xml',enc.encode('<panel title="Survivor Information"><label text="Welcome survivor"/><label id="health_value" text="Health"/></panel>\n')],['media/config/Demo.cfg',enc.encode('# Demo settings\nwelcome_message = Welcome to our safe house\nmax_players = 16\n')],['media/data/Demo.csv',enc.encode('id,label,description\nitem_plank,Wooden Plank,A sturdy wooden plank\nitem_kit,First Aid Kit,A small first aid kit\n')]]);const blob=buildZip([...demo]);await loadArchive(new File([blob],'PZ_Mod_Demo.zip',{type:'application/zip'}))}catch(e){setStatus(e.message,'err')}});
+$('auditBtn').addEventListener('click',()=>{try{const files=[...archive].map(([path,content])=>({path,content}));const r=Core05.auditLocalization(files);const lines=r.missing.slice(0,100).map(x=>`${x.path}:${x.line} — ${x.key}`);$('auditStatus').className='status '+(r.missingCount?'err':'ok');$('auditStatus').textContent=`مفاتيح Translate/EN: ${r.translationKeyCount} | getText: ${r.referenceCount} | مفقودة: ${r.missingCount}\n`+(lines.length?lines.join('\n'):'لا توجد مفاتيح مفقودة.');}catch(e){$('auditStatus').className='status err';$('auditStatus').textContent='فشل التدقيق: '+e.message;}});
+function readGlossary(){let g;try{g=JSON.parse($('glossaryText').value)}catch(e){throw Error('JSON القاموس غير صالح: '+e.message)}const normalized=Core05.normalizeGlossary(g);if(!normalized.length)throw Error('القاموس فارغ.');return normalized;}
+$('applyGlossaryBtn').addEventListener('click',()=>{try{const n=Core05.applyGlossary(items,readGlossary(),{exact:!$('glossaryWhole').checked});render();updateStats();saveTranslations();$('auditStatus').className='status ok';$('auditStatus').textContent=`تم تطبيق ${n} مطابقة من القاموس.`;}catch(e){$('auditStatus').className='status err';$('auditStatus').textContent=e.message;}});
+$('exportGlossaryBtn').addEventListener('click',()=>{try{const blob=new Blob([JSON.stringify(readGlossary(),null,2)],{type:'application/json;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='PZ_Arabic_Glossary.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);}catch(e){$('auditStatus').className='status err';$('auditStatus').textContent=e.message;}});
+$('glossaryFile').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const parsed=JSON.parse(await f.text());$('glossaryText').value=JSON.stringify(Core05.normalizeGlossary(parsed),null,2);$('auditStatus').className='status ok';$('auditStatus').textContent='تم استيراد القاموس.';}catch(err){$('auditStatus').className='status err';$('auditStatus').textContent='تعذر استيراد القاموس: '+err.message;}finally{e.target.value='';}});
+$('search').addEventListener('input',render);$('statusFilter').addEventListener('change',render);$('fileFilter').addEventListener('change',render);$('allowPartial').addEventListener('change',updateStats);$('fillBtn').addEventListener('click',()=>{let n=0;for(const x of items){if(!x.translated&&dict.has(x.source)){x.translated=dict.get(x.source);n++}}render();updateStats();saveTranslations();$('review').textContent=`تم ملء ${n} ترجمة من القاموس.`});$('clearBtn').addEventListener('click',()=>{for(const x of items)x.translated='';render();updateStats();saveTranslations();$('review').textContent='تم مسح الترجمات.'});
+$('qualityBtn').addEventListener('click',()=>{try{lastQualityReport=Core06.inspect(items);const r=lastQualityReport;const lines=r.issues.slice(0,120).map(x=>`[${x.severity}] ${x.code} — ${x.path} — ${x.source} ⇢ ${x.translated}`);$('review').className='status '+(r.errorCount?'err':r.warningCount?'':'ok');$('review').textContent=`تقرير الجودة | إجمالي: ${r.total} | مترجم: ${r.translated} | أخطاء: ${r.errorCount} | تحذيرات: ${r.warningCount}\n`+(lines.length?lines.join('\n'):'لا توجد ملاحظات جودة.');$('qualityExportBtn').disabled=false;}catch(e){$('review').className='status err';$('review').textContent='تعذر تدقيق الجودة: '+e.message;}});
+$('qualityExportBtn').addEventListener('click',()=>{if(!lastQualityReport)return;downloadJson('PZ_Translation_QA_Report.json',lastQualityReport);});
+$('reviewBtn').addEventListener('click',()=>{const done=items.filter(x=>x.translated.trim()),empty=items.length-done.length,bad=done.filter(placeholderMismatch);$('review').className='status '+(empty||bad.length?'':'ok');$('review').textContent=`المستخرجة: ${items.length} | المترجمة: ${done.length} | المتبقية: ${empty} | اختلاف المتغيرات: ${bad.length}`;updateStats()});
+function escapeLua(s,q){return s.replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/\r/g,'\\r').replace(/\t/g,'\\t').replace(new RegExp(q,'g'),'\\'+q)}
+function buildZip(files){const enc=new TextEncoder(),local=[],central=[];let offset=0;const now=new Date(),time=((now.getHours()<<11)|(now.getMinutes()<<5)|(Math.floor(now.getSeconds()/2)))&65535,date=(((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate())&65535;for(const [path,data] of files){const name=enc.encode(path),bytes=data,crc=crc32(bytes),lh=new Uint8Array(30+name.length+bytes.length),lv=new DataView(lh.buffer);lv.setUint32(0,0x04034b50,true);lv.setUint16(4,20,true);lv.setUint16(6,0x800,true);lv.setUint16(8,0,true);lv.setUint16(10,time,true);lv.setUint16(12,date,true);lv.setUint32(14,crc,true);lv.setUint32(18,bytes.length,true);lv.setUint32(22,bytes.length,true);lv.setUint16(26,name.length,true);lv.setUint16(28,0,true);lh.set(name,30);lh.set(bytes,30+name.length);local.push(lh);const ch=new Uint8Array(46+name.length),cv=new DataView(ch.buffer);cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint16(8,0x800,true);cv.setUint16(10,0,true);cv.setUint16(12,time,true);cv.setUint16(14,date,true);cv.setUint32(16,crc,true);cv.setUint32(20,bytes.length,true);cv.setUint32(24,bytes.length,true);cv.setUint16(28,name.length,true);cv.setUint16(30,0,true);cv.setUint16(32,0,true);cv.setUint16(34,0,true);cv.setUint16(36,0,true);cv.setUint32(38,0,true);cv.setUint32(42,offset,true);ch.set(name,46);central.push(ch);offset+=lh.length}const cdSize=central.reduce((n,x)=>n+x.length,0),end=new Uint8Array(22),ev=new DataView(end.buffer);ev.setUint32(0,0x06054b50,true);ev.setUint16(8,files.length,true);ev.setUint16(10,files.length,true);ev.setUint32(12,cdSize,true);ev.setUint32(16,offset,true);return new Blob([...local,...central,end],{type:'application/zip'})}
+$('exportBtn').addEventListener('click',async()=>{try{
+  const shapeExport=$('shapeArabicExport')&&$('shapeArabicExport').checked;
+  const langProfile=analyzePzLanguageProfile(archive);
+  const resolvedCode=langProfile.resolvedCode||'AR';
+  const genLangTxt=!$('genLangTxt')||$('genLangTxt').checked;
+  const changes=new Map();
+  for(const x of items){
+    if(!x.translated.trim())continue;
+    if(placeholderMismatch(x))throw Error('يوجد اختلاف في المتغيرات المحمية. أصلحها قبل التصدير.');
+    if(!changes.has(x.path))changes.set(x.path,[]);
+    changes.get(x.path).push(shapeExport?Object.assign({},x,{translated:visualRtlForPz(x.translated)}):x);
+  }
+  const missing=items.filter(x=>!x.translated.trim()).length;
+  if(missing&&!$('allowPartial').checked)throw Error('هناك نصوص غير مترجمة. أكملها أو فعّل التصدير الجزئي.');
+  const output=new Map(archive),origToTarget=new Map();
+  let edits=0,newArabicFiles=0,mergedArabicFiles=0,mergedUpdated=0,mergedAdded=0,langTxtCount=0;
+  for(const [path,arr] of changes){
+    const source=decodeUtf8(archive.get(path));
+    const translatedSource=Core04.applyEdits(source,arr);
+    if(arr.every(x=>x.kind==='Translate')&&$('arabicFolder').checked){
+      const targetPath=Core.getArabicTranslatePath(path,resolvedCode);
+      const localized=Core.renameEnglishTableToArabic(translatedSource,resolvedCode);
+      origToTarget.set(targetPath,path);
+      if(output.has(targetPath)){
+        const existing=decodeUtf8(output.get(targetPath));
+        const merged=Core07.mergeArabicTranslate(existing,localized,resolvedCode);
+        output.set(targetPath,new TextEncoder().encode(merged.content));
+        mergedArabicFiles++;mergedUpdated+=merged.updated;mergedAdded+=merged.added;
+      }else{
+        output.set(targetPath,new TextEncoder().encode(localized));newArabicFiles++;
+      }
+      edits+=arr.length;
+    }else{
+      output.set(path,new TextEncoder().encode(translatedSource));edits+=arr.length;
+    }
+  }
+  if($('arabicFolder').checked&&genLangTxt){
+    const roots=new Set();
+    const ltRe=new RegExp('^((?:.+/)?Translate/'+resolvedCode+')/','i');
+    for(const p of output.keys()){var rm=ltRe.exec(String(p).replace(/\\/g,'/'));if(rm)roots.add(rm[1]);}
+    roots.forEach(function(r){
+      var ltPath=r+'/language.txt';
+      var existingLt=output.has(ltPath)?decodeUtf8(output.get(ltPath)):'';
+      if(!existingLt||!/^\s*text\s*=\s*\S+/mi.test(existingLt)||!/^\s*charset\s*=\s*UTF-8\b/mi.test(existingLt)){
+        output.set(ltPath,buildLanguageTxtBytes());
+      }
+      langTxtCount++;
+    });
+  }
+  const changedPaths=new Set(changes.keys());
+  origToTarget.forEach(function(_,tp){changedPaths.add(tp);});
+  for(const p of output.keys())if(new RegExp('/Translate/'+resolvedCode+'/','i').test('/'+p.replace(/\\/g,'/')))changedPaths.add(p);
+  const validationEntries=[...output].filter(([p])=>changedPaths.has(p));
+  const preflight=Core08.validateArchive(validationEntries,decodeUtf8);
+  const diffErrors=[];
+  for(const [p,bytes] of validationEntries){
+    if(Core.isLanguageMetadataFile(p))continue;
+    const origP=origToTarget.get(p)||p;
+    if(!archive.has(origP))continue;
+    const modTxt=decodeUtf8(bytes),origTxt=decodeUtf8(archive.get(origP));
+    if(/\?{3,}/.test(modTxt)&&!/\?{3,}/.test(origTxt))diffErrors.push(p+': علامات استفهام مشبوهة (???) في المخرج');
+    if(/\.lua$/i.test(p)){
+      var ofn=(origTxt.match(/\bfunction\b/g)||[]).length,mfn=(modTxt.match(/\bfunction\b/g)||[]).length;
+      if(ofn!==mfn)diffErrors.push(p+': تغير عدد دوال Lua ('+ofn+' -> '+mfn+')');
+      var oreq=JSON.stringify(origTxt.match(/\brequire\s*\(\s*["']([^"']+)["']\s*\)/g)||[]);
+      var mreq=JSON.stringify(modTxt.match(/\brequire\s*\(\s*["']([^"']+)["']\s*\)/g)||[]);
+      if(oreq!==mreq)diffErrors.push(p+': تغيرت استدعاءات require');
+    }
+  }
+  if(!preflight.valid||diffErrors.length){
+    throw Error('أوقفنا التصدير لحماية المود:\n'+preflight.errors.map(x=>x.path+': '+x.error).concat(diffErrors).slice(0,12).join('\n'));
+  }
+  const blob=buildZip([...output]);
+  const check=await unzip(await blob.arrayBuffer());
+  if(check.size!==output.size)throw Error('فشل التحقق من عدد الملفات في ZIP الناتج.');
+  for(const [path,data] of output){const back=check.get(path);if(!back||crc32(back)!==crc32(data)||back.length!==data.length)throw Error('فشل التحقق من الملف بعد إعادة فتح ZIP: '+path)}
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=loadedName.replace(/\.zip$/i,'')+'_'+resolvedCode+'.zip';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
+  $('review').className='status ok';
+  $('review').textContent=`تم إنشاء ZIP المعرّب (${resolvedCode}) والتحقق من CRC32 ومطابقة الأصل.\nفحص الملفات: ${preflight.checked} سليم | language.txt: ${langTxtCount} | ملفات أصلية: ${archive.size} | ناتجة: ${output.size}\nملفات ${resolvedCode} جديدة: ${newArabicFiles} | مدمجة: ${mergedArabicFiles} | ترجمات مطبقة: ${edits}`;
+}catch(e){$('review').className='status err';$('review').textContent='تعذر التصدير: '+e.message}});
+function refreshAiButton(){const pending=items.some(x=>!x.translated.trim());if($('aiTranslateBtn'))$('aiTranslateBtn').disabled=!archive.size||!pending;}
+const PH_MASK_RE=/%(?:\d+\$)?[+#0\- ]*(?:\d+|\*)?(?:\.(?:\d+|\*))?[sdifouxXcFeEgGaA]|\\n|\\r|\\t|\{\d+\}|\{[A-Za-z_][\w.-]*\}|<[^>]+>/g;
+function protectTokensJs(text){var tokens=[],masked=String(text).replace(PH_MASK_RE,function(m){var idx=tokens.length;tokens.push(m);return '[PH_'+idx+']';});return {masked:masked,tokens:tokens};}
+function restoreTokensJs(text,tokens){return String(text||'').replace(/\[\s*PH_\s*(\d+)\s*\]/gi,function(m,n){var idx=Number(n);return idx>=0&&idx<tokens.length?tokens[idx]:m;});}
+function parseGoogleJsonJs(raw){
+  var arr=typeof raw==='string'?JSON.parse(raw):raw;
+  if(Array.isArray(arr)&&typeof arr[0]==='string')return arr.join('');
+  if(Array.isArray(arr)&&Array.isArray(arr[0]))return arr[0].map(function(seg){return Array.isArray(seg)?(seg[0]||''):(typeof seg==='string'?seg:'');}).join('');
+  throw Error('صيغة استجابة Google غير متوقعة.');
+}
+async function callGoogleTranslateJs(text,src,tgt,signal){
+  var urls=[
+    'https://translate.googleapis.com/translate_a/single?client=gtx&sl='+encodeURIComponent(src)+'&tl='+encodeURIComponent(tgt)+'&dt=t&q='+encodeURIComponent(text),
+    'https://translate.google.com/translate_a/single?client=gtx&sl='+encodeURIComponent(src)+'&tl='+encodeURIComponent(tgt)+'&dt=t&q='+encodeURIComponent(text)
+  ];
+  var lastErr=null;
+  for(var i=0;i<urls.length;i++){
+    try{
+      var r=await fetch(urls[i],{method:'GET',signal:signal});
+      if(!r.ok){var e=new Error('HTTP '+r.status);e.status=r.status;throw e;}
+      return parseGoogleJsonJs(await r.text());
+    }catch(err){if(err.name==='AbortError')throw err;lastErr=err;}
+  }
+  throw lastErr||Error('فشل الاتصال بـ Google Translate.');
+}
+async function callMyMemoryJs(text,src,tgt,signal){
+  var pair=(src==='auto'?'en':src)+'|'+tgt;
+  var r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+encodeURIComponent(pair),{signal:signal});
+  if(!r.ok)throw Error('MyMemory HTTP '+r.status);
+  var d=await r.json();
+  if(!d||!d.responseData||!d.responseData.translatedText)throw Error('استجابة MyMemory فارغة');
+  return d.responseData.translatedText;
+}
+function splitLongTextSafelyJs(text,maxLen){
+  var s=String(text||'');if(s.length<=maxLen)return [{chunk:s,sep:''}];
+  var parts=[],pos=0,limit=Math.max(120,maxLen);
+  while(pos<s.length){
+    if(s.length-pos<=limit){parts.push({chunk:s.slice(pos),sep:''});break;}
+    var cut=-1;
+    var nl=s.lastIndexOf('\n',pos+limit);if(nl>pos+Math.floor(limit/4))cut=nl;
+    if(cut<0){for(var k=pos+limit;k>=pos+Math.floor(limit/4);k--){if('.!?؟;'.indexOf(s[k])>=0&&k+1<s.length&&/\s/.test(s[k+1])){cut=k+1;break;}}}
+    if(cut<0){var sp=s.lastIndexOf(' ',pos+limit);if(sp>pos+Math.floor(limit/5))cut=sp;}
+    if(cut<0)cut=pos+limit;
+    var phOpen=s.lastIndexOf('[PH_',cut);
+    if(phOpen>=0&&phOpen<cut){var phClose=s.indexOf(']',phOpen);if(phClose>=cut)cut=phOpen>pos?phOpen:phClose+1;}
+    if(cut<=pos)cut=Math.min(s.length,pos+limit);
+    var sepStart=cut,sepEnd=cut;
+    while(sepEnd<s.length&&(s[sepEnd]==='\n'||s[sepEnd]==='\r'||s[sepEnd]===' '||s[sepEnd]==='\t'))sepEnd++;
+    parts.push({chunk:s.slice(pos,sepStart),sep:s.slice(sepStart,sepEnd)});
+    pos=sepEnd;
+  }
+  return parts;
+}
+async function translateSegmentViaEngine(eng,maskedChunk,src,tgt,signal){
+  if(eng==='google'){
+    try{return await callGoogleTranslateJs(maskedChunk,src,tgt,signal);}
+    catch(err){
+      if(err.name==='AbortError')throw err;
+      var mmSegs=splitLongTextSafelyJs(maskedChunk,380),mmOut=[];
+      for(var mi=0;mi<mmSegs.length;mi++){
+        mmOut.push((mmSegs[mi].chunk.trim()?await callMyMemoryJs(mmSegs[mi].chunk,src,tgt,signal):mmSegs[mi].chunk)+mmSegs[mi].sep);
+      }
+      return mmOut.join('');
+    }
+  }else if(eng==='mymemory'){
+    var segs=splitLongTextSafelyJs(maskedChunk,380),out=[];
+    for(var i=0;i<segs.length;i++){
+      out.push((segs[i].chunk.trim()?await callMyMemoryJs(segs[i].chunk,src,tgt,signal):segs[i].chunk)+segs[i].sep);
+    }
+    return out.join('');
+  }else if(eng==='libre'){
+    var lurl=($('apiEndpoint')&&$('apiEndpoint').value.trim())||'https://libretranslate.com/translate';
+    var lbody={q:maskedChunk,source:src,target:tgt,format:'text'};
+    if($('apiKey')&&$('apiKey').value.trim())lbody.api_key=$('apiKey').value.trim();
+    var lr=await fetch(lurl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(lbody),signal:signal});
+    if(!lr.ok){var le=new Error('LibreTranslate HTTP '+lr.status);le.status=lr.status;throw le;}
+    var ld=await lr.json();return ld.translatedText||'';
+  }else{
+    var ourl=($('apiEndpoint')&&$('apiEndpoint').value.trim())||'https://api.openai.com/v1/chat/completions';
+    var okey=$('apiKey')?$('apiKey').value.trim():'';if(!okey)throw Error('أدخل مفتاح OpenAI أو اختر Google Translate المجاني.');
+    var omod=($('apiModel')&&$('apiModel').value.trim())||'gpt-4o-mini';
+    var or=await fetch(ourl,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+okey},body:JSON.stringify({model:omod,temperature:0.2,messages:[{role:'system',content:'Translate from '+src+' to '+tgt+'. Keep [PH_x] verbatim.'},{role:'user',content:maskedChunk}]}),signal:signal});
+    if(!or.ok){var oe=new Error('OpenAI HTTP '+or.status);oe.status=or.status;throw oe;}
+    var od=await or.json();return od.choices&&od.choices[0]&&od.choices[0].message&&od.choices[0].message.content||'';
+  }
+}
+async function translateOneStringViaEngine(text,signal){
+  var eng=$('engineSelect')?$('engineSelect').value:'google';
+  var src=($('srcLang')&&$('srcLang').value.trim())||'en';
+  var tgt=($('tgtLang')&&$('tgtLang').value.trim())||'ar';
+  var p=protectTokensJs(text);
+  var maxLen=eng==='mymemory'?380:900;
+  var segments=splitLongTextSafelyJs(p.masked,maxLen),joined=[];
+  for(var i=0;i<segments.length;i++){
+    var seg=segments[i];
+    var tr=seg.chunk.trim()?await translateSegmentViaEngine(eng,seg.chunk,src,tgt,signal):seg.chunk;
+    joined.push(tr+seg.sep);
+  }
+  return restoreTokensJs(joined.join(''),p.tokens);
+}
+var PZ_IDIOMATIC_PHRASES={
+  'you are too tired to run.':'أنت متعب جداً ولا تستطيع الركض.',
+  'you are too tired to run':'أنت متعب جداً ولا تستطيع الركض',
+  'you are too exhausted to run.':'أنت منهك جداً ولا تستطيع الركض.',
+  'you are too exhausted to fight.':'أنت منهك جداً ولا تستطيع القتال.',
+  'you cannot sleep here.':'لا يمكنك النوم هنا.',
+  'are you sure?':'هل أنت متأكد؟',
+  'take the items from the bag.':'أخرج الأغراض من الحقيبة.',
+  'take the items from the bag':'أخرج الأغراض من الحقيبة',
+  'equip in primary hand':'تجهيز في اليد الرئيسية',
+  'equip in secondary hand':'تجهيز في اليد الثانوية',
+  'equip in both hands':'تجهيز بكلتا اليدين',
+  'unequip':'إلغاء التجهيز',
+  'reload':'تلقيم السلاح',
+  'requires':'يتطلب',
+  'condition':'الحالة',
+  'durability':'المتانة',
+  'weight':'الوزن',
+  'encumbrance':'الحمولة',
+  'canned food':'طعام معلّب',
+  'inventory':'المخزون',
+  'first aid kit':'حقيبة إسعافات أولية'
+};
+var PZ_ADJ_AR={tired:'متعب',exhausted:'منهك',sleepy:'نعسان',heavy:'مثقل',overencumbered:'مثقل بالحمل',encumbered:'مثقل بالحمل',injured:'مصاب',hurt:'متألم',weak:'ضعيف',hungry:'جائع',thirsty:'عطشان'};
+var PZ_VERB_AR={run:'الركض',sprint:'العدو السريع',climb:'التسلق',jump:'القفز',fight:'القتال',aim:'التصويب',shoot:'إطلاق النار',carry:'الحمل',sleep:'النوم'};
+var PZ_OBJ_AR={items:'الأغراض',item:'الغرض',loot:'الغنائم',supplies:'الإمدادات',tools:'الأدوات',weapons:'الأسلحة',food:'الطعام',gear:'المعدات',ammo:'الذخيرة',bandages:'الضمادات'};
+var PZ_CONT_AR={bag:'الحقيبة',backpack:'حقيبة الظهر','duffel bag':'حقيبة السفر',container:'الحاوية',box:'الصندوق',crate:'الصندوق الخشبي',trunk:'صندوق السيارة',fridge:'الثلاجة',cabinet:'الخزانة'};
+function pzTranslateIdiomatic(sourceText,filePath){
+  var trimmed=String(sourceText||'').trim();if(!trimmed)return null;
+  var key=trimmed.toLowerCase(),pl=String(filePath||'').toLowerCase();
+  if(Object.prototype.hasOwnProperty.call(PZ_IDIOMATIC_PHRASES,key))return PZ_IDIOMATIC_PHRASES[key];
+  if(key==='magazine'){return (pl.indexOf('weapon')>=0||pl.indexOf('gun')>=0||pl.indexOf('ammo')>=0||pl.indexOf('firearm')>=0||pl.indexOf('clip')>=0)?'مخزن ذخيرة':'مجلة';}
+  var m1=/^you(?:'re|\s+are)\s+too\s+([a-z-]+)\s+to\s+([a-z-]+)([.!]?)$/i.exec(trimmed);
+  if(m1&&PZ_ADJ_AR[m1[1].toLowerCase()]&&PZ_VERB_AR[m1[2].toLowerCase()])return 'أنت '+PZ_ADJ_AR[m1[1].toLowerCase()]+' جداً ولا تستطيع '+PZ_VERB_AR[m1[2].toLowerCase()]+m1[3];
+  var m2=/^(?:take|grab|get|remove)\s+(?:all\s+)?(?:the\s+)?([a-z]+)\s+from\s+(?:the\s+|your\s+)?([a-z\s]+?)([.!]?)$/i.exec(trimmed);
+  if(m2&&PZ_OBJ_AR[m2[1].toLowerCase()]&&PZ_CONT_AR[m2[2].trim().toLowerCase()])return 'أخرج '+PZ_OBJ_AR[m2[1].toLowerCase()]+' من '+PZ_CONT_AR[m2[2].trim().toLowerCase()]+m2[3];
+  var m3=/^press\s+(\S+)\s+to\s+open([.!]?)$/i.exec(trimmed);
+  if(m3)return 'اضغط '+m3[1]+' للفتح'+m3[2];
+  return null;
+}
+function cleanArabicNoiseJs(text){
+  var t=String(text||'').replace(/[\u200B-\u200D\uFEFF\u00AD]/g,'').replace(/\u00A0/g,' ');
+  t=t.replace(/(^|\s)([\u0621-\u064A](?:\s+[\u0621-\u064A]){2,})(?=$|\s|[.،!؟:])/g,function(_,pre,seq){return pre+seq.replace(/\s+/g,'');});
+  return t;
+}
+function naturalizeArabicOutput(sourceText,rawArabic,filePath){
+  if(!rawArabic||!String(rawArabic).trim())return rawArabic;
+  var exact=pzTranslateIdiomatic(sourceText,filePath);
+  if(exact&&!placeholderMismatch({source:sourceText,translated:exact}))return exact;
+  var p=protectTokensJs(cleanArabicNoiseJs(rawArabic)),t=p.masked,sl=String(sourceText||'').toLowerCase(),pl=String(filePath||'').toLowerCase();
+  t=t.replace(/(أنت|أنا|هو|هي)\s+جداً\s+([^\s،.!؟]+)/g,'$1 $2 جداً').replace(/^جداً\s+([^\s،.!؟]+)/,'$1 جداً');
+  if(sl.indexOf('run')>=0){t=t.replace(/إلى تشغيل/g,'ولا تستطيع الركض').replace(/للتشغيل/g,'ولا تستطيع الركض');}
+  if(sl.indexOf('take ')>=0&&sl.indexOf(' from ')>=0){t=t.replace(/خذ العناصر من/g,'أخرج الأغراض من').replace(/أخذ العناصر من/g,'أخرج الأغراض من');}
+  if(sl.indexOf('items')>=0&&sl.indexOf('array')<0){t=t.replace(/العناصر/g,'الأغراض');}
+  if(sl.indexOf('press ')>=0){t=t.replace(/^(?:ال)?صحافة\s+/,'اضغط ').replace(/ اضغط على /g,' اضغط ');}
+  if(sl.indexOf('magazine')>=0&&(pl.indexOf('weapon')>=0||pl.indexOf('gun')>=0||pl.indexOf('ammo')>=0||sl.indexOf('ammo')>=0||sl.indexOf('reload')>=0)){t=t.replace(/المجلة/g,'مخزن الذخيرة').replace(/مجلة/g,'مخزن ذخيرة');}
+  if(sl.indexOf('inventory')>=0){t=t.replace(/قائمة الجرد/g,'المخزون').replace(/الجرد/g,'المخزون');}
+  t=t.replace(/\s+([،.!؟:])/g,'$1').replace(/[ \t]{2,}/g,' ').trim();
+  var restored=restoreTokensJs(t,p.tokens);
+  return placeholderMismatch({source:sourceText,translated:restored})?rawArabic:restored;
+}
+window.PZContextualJs={pzTranslateIdiomatic:pzTranslateIdiomatic,naturalizeArabicOutput:naturalizeArabicOutput,splitLongTextSafelyJs:splitLongTextSafelyJs};
+function applyVerifiedEngineResult(item,rawText){
+  var cleaned=naturalizeArabicOutput(item.source,rawText,item.path).trim();
+  if(!cleaned){item.status='FAILED';item.lastError='عاد المحرك بترجمة فارغة.';return 'failed';}
+  item.translated=cleaned;
+  var evalRes=Core06&&typeof Core06.evaluateEntryQuality==='function'?Core06.evaluateEntryQuality(item):{passed:!placeholderMismatch(item),primaryReason:placeholderMismatch(item)?'اختلاف الرموز المحمية':null};
+  if(evalRes.passed){item.status='AUTO_TRANSLATED';item.lastError='';return 'accepted';}
+  item.status='NEEDS_REVIEW';item.lastError=evalRes.primaryReason||'تحتاج مراجعة لغوية.';return 'review';
+}
+async function translateSingleItem(x){
+  try{
+    $('apiStatus').textContent='جاري ترجمة النص…';
+    var idiom=pzTranslateIdiomatic(x.source,x.path);
+    var rawOut=idiom||await translateOneStringViaEngine(x.source);
+    if(rawOut&&rawOut.trim()){
+      pushUndo(x,x.translated);
+      var verdict=applyVerifiedEngineResult(x,rawOut);
+      render();updateStats();saveTranslations();
+      if(verdict==='accepted'){$('apiStatus').className='status ok';$('apiStatus').textContent='تمت الترجمة واجتازت فحص الجودة بنجاح.';}
+      else{$('apiStatus').className='status';$('apiStatus').textContent='وصلت الترجمة وتحتاج مراجعة: '+(x.lastError||'');}
+    }
+  }catch(err){x.status='FAILED';x.lastError=(err&&err.message)||String(err);render();updateStats();saveTranslations();$('apiStatus').className='status err';$('apiStatus').textContent='فشلت الترجمة: '+x.lastError;}
+}
+if($('testEngineBtn'))$('testEngineBtn').addEventListener('click',async()=>{
+  $('testEngineBtn').disabled=true;$('apiStatus').className='status';$('apiStatus').textContent='جاري اختبار الاتصال الفعلي بالمحرك…';
+  var t0=Date.now();
+  try{var out=await translateOneStringViaEngine('Wooden Plank');$('apiStatus').className='status ok';$('apiStatus').textContent='الاتصال ناجح ('+(Date.now()-t0)+' ms): "Wooden Plank" ⇢ "'+out+'"';}
+  catch(err){$('apiStatus').className='status err';$('apiStatus').textContent='فشل الاتصال بالمحرك: '+((err&&err.message)||err);}
+  finally{$('testEngineBtn').disabled=false;}
+});
+let v12Abort=null;
+async function translateWithApi(onlySelected){
+  const pending=onlySelected?items.filter(x=>selectedSet.has(x.id)):items.filter(x=>!String(x.translated||'').trim()||x.status==='FAILED');
+  if(!pending.length)throw Error('لا توجد نصوص مستهدفة للترجمة.');
+  const maxBatchSize=Math.max(1,Math.min(25,Number($('apiBatch').value)||16));
+  const retries=Math.max(0,Math.min(6,Number($('apiRetries').value)||4));
+  v12Abort=new AbortController();$('aiStopBtn').disabled=false;$('aiTranslateBtn').disabled=true;
+  let completed=0,reviewCount=0,failed=0,processed=0,batchWindow=maxBatchSize,rlCount=0;
+  const eng=$('engineSelect')?$('engineSelect').value:'google';
+  const src=($('srcLang')&&$('srcLang').value.trim())||'en',tgt=($('tgtLang')&&$('tgtLang').value.trim())||'ar';
+  const sleep=(ms)=>new Promise((res,rej)=>{const t=setTimeout(res,ms);v12Abort.signal.addEventListener('abort',()=>{clearTimeout(t);rej(new DOMException('Stopped','AbortError'));},{once:true});});
+  const unidiomed=[];
+  for(var pi=0;pi<pending.length;pi++){
+    var pItem=pending[pi];
+    var localIdiom=pzTranslateIdiomatic(pItem.source,pItem.path);
+    if(localIdiom){var lv=applyVerifiedEngineResult(pItem,localIdiom);if(lv==='accepted')completed++;else if(lv==='review')reviewCount++;else failed++;processed++;}
+    else unidiomed.push(pItem);
+  }
+  const bySource=new Map();unidiomed.forEach(x=>{if(!bySource.has(x.source))bySource.set(x.source,[]);bySource.get(x.source).push(x);});
+  const reps=[...bySource.values()].map(g=>g[0]);
+  try{
+    let cursor=0;
+    while(cursor<reps.length){
+      if(v12Abort.signal.aborted)break;
+      const chunk=reps.slice(cursor,cursor+batchWindow);
+      cursor+=chunk.length;
+      const sep='\n<PZ_9182_SEP>\n';
+      let hitRateLimit=false;
+      const singleEligible=chunk.filter(function(x){return x.source.length<=900;}).length===chunk.length;
+      if(eng==='google'&&singleEligible){
+        const protectedChunk=chunk.map(x=>protectTokensJs(x.source));
+        const joined=protectedChunk.map(p=>p.masked).join(sep);
+        let rawOut=null,lastErr=null;
+        if(joined.length<=3400){
+          for(let a=0;a<=retries;a++){
+            try{rawOut=await callGoogleTranslateJs(joined,src,tgt,v12Abort.signal);break;}
+            catch(err){
+              if(err.name==='AbortError')throw err;
+              lastErr=err;
+              if(err.status===429||(err.message&&err.message.indexOf('429')>=0))hitRateLimit=true;
+              if(a<retries)await sleep(Math.min(12000,1500*Math.pow(2,a)));
+            }
+          }
+        }
+        const parts=rawOut?rawOut.split(/\s*<PZ_9182_SEP>\s*/):[];
+        if(parts.length===chunk.length){
+          for(let j=0;j<chunk.length;j++){
+            const tr=restoreTokensJs(parts[j],protectedChunk[j].tokens).trim();
+            const group=bySource.get(chunk[j].source)||[chunk[j]];
+            for(const item of group){var v=applyVerifiedEngineResult(item,tr);if(v==='accepted')completed++;else if(v==='review')reviewCount++;else failed++;processed++;}
+          }
+        }else{
+          for(const itemRep of chunk){
+            if(v12Abort.signal.aborted)break;
+            const group=bySource.get(itemRep.source)||[itemRep];
+            try{
+              const tr=(await translateOneStringViaEngine(itemRep.source,v12Abort.signal)).trim();
+              for(const item of group){var v=applyVerifiedEngineResult(item,tr);if(v==='accepted')completed++;else if(v==='review')reviewCount++;else failed++;processed++;}
+            }catch(err){
+              if(err.status===429||(err.message&&err.message.indexOf('429')>=0))hitRateLimit=true;
+              var msg=(err&&err.message)||'فشل الاتصال بالمحرك';for(const item of group){item.status='FAILED';item.lastError=msg;failed++;processed++;}
+            }
+            await sleep(hitRateLimit?1200:300);
+          }
+        }
+      }else{
+        for(const itemRep of chunk){
+          if(v12Abort.signal.aborted)break;
+          const group=bySource.get(itemRep.source)||[itemRep];
+          try{
+            const tr=(await translateOneStringViaEngine(itemRep.source,v12Abort.signal)).trim();
+            for(const item of group){var v=applyVerifiedEngineResult(item,tr);if(v==='accepted')completed++;else if(v==='review')reviewCount++;else failed++;processed++;}
+          }catch(err){
+            if(err.status===429||(err.message&&err.message.indexOf('429')>=0))hitRateLimit=true;
+            var msg2=(err&&err.message)||'فشل الاتصال بالمحرك';for(const item of group){item.status='FAILED';item.lastError=msg2;failed++;processed++;}
+          }
+          await sleep(hitRateLimit?1200:300);
+        }
+      }
+      if(hitRateLimit){rlCount++;batchWindow=Math.max(2,Math.min(Math.floor(batchWindow/2),6));}
+      else{rlCount=0;batchWindow=Math.min(maxBatchSize,batchWindow+2);}
+      render();updateStats();saveTranslations();
+      $('apiStatus').textContent=(hitRateLimit?('تهدئة ذكية بسبب ضغط 429 (تصغير الدفعة إلى '+batchWindow+') · '):'')+'تقدم محفوظ: '+processed+' / '+pending.length+' | نجح QA: '+completed+' | مراجعة: '+reviewCount+' | فشل: '+failed;
+      if(cursor<reps.length)await sleep(hitRateLimit?Math.min(15000,4500*rlCount):900);
+    }
+    if(processed>0){render();updateStats();saveTranslations();}
+    $('apiStatus').className='status '+(failed&&!completed?'err':'ok');
+    $('apiStatus').textContent='اكتمل التشغيل: مقبول بجودة عالية '+completed+' | تحتاج مراجعة '+reviewCount+' | فشلت '+failed;
+  }catch(err){
+    if(err.name==='AbortError'){$('apiStatus').textContent='تم إيقاف الترجمة وحفظ الدفعات المنجزة (نجح: '+completed+' | مراجعة: '+reviewCount+').';}
+    else throw err;
+  }finally{v12Abort=null;$('aiStopBtn').disabled=true;updateStats();}
+}
+$('aiTranslateBtn').addEventListener('click',async()=>{try{$('apiStatus').className='status';$('apiStatus').textContent='جاري الترجمة عبر Google Translate…';await translateWithApi(false);}catch(e){$('apiStatus').className='status err';$('apiStatus').textContent='تعذرت الترجمة: '+e.message;}});
+if($('translateSelectedBtn'))$('translateSelectedBtn').addEventListener('click',async()=>{try{$('apiStatus').className='status';$('apiStatus').textContent='جاري ترجمة المحددة…';await translateWithApi(true);}catch(e){$('apiStatus').className='status err';$('apiStatus').textContent='تعذرت الترجمة: '+e.message;}});
+$('aiStopBtn').addEventListener('click',()=>{if(v12Abort)v12Abort.abort();});
+const oldUpdateStats=updateStats;updateStats=function(){oldUpdateStats();refreshAiButton();};
+</script>
+<script>
+/* V1.0 CSV round-trip for spreadsheet-based translation review. */
+(function(root){'use strict';
+ const HEAD=['key','path','kind','source','translation'];
+ function cell(v){const s=String(v!=null?v:'');return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+ function encode(rows){return '\uFEFF'+[HEAD,...rows.map(r=>HEAD.map(k=>r[k]!=null?r[k]:''))].map(r=>r.map(cell).join(',')).join('\r\n')+'\r\n';}
+ function parse(text){text=String(text).replace(/^\uFEFF/,'');const rows=[];let row=[],field='',quoted=false;for(let i=0;i<text.length;i++){const c=text[i];if(quoted){if(c==='"'&&text[i+1]==='"'){field+='"';i++;}else if(c==='"')quoted=false;else field+=c;}else if(c==='"'){if(field)throw Error('علامة اقتباس غير متوقعة في CSV');quoted=true;}else if(c===','){row.push(field);field='';}else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(field);field='';if(row.some(x=>x!==''))rows.push(row);row=[];}else field+=c;}if(quoted)throw Error('حقل CSV يحتوي اقتباساً غير مغلق');if(field!==''||row.length){row.push(field);rows.push(row);}if(!rows.length||JSON.stringify(rows[0])!==JSON.stringify(HEAD))throw Error('عناوين CSV غير صحيحة؛ يجب أن تكون key,path,kind,source,translation');return rows.slice(1).map(r=>{const o={};HEAD.forEach((k,i)=>o[k]=r[i]!=null?r[i]:'');return o;});}
+ function apply(csvRows,current,{overwrite=false}={}){const map=new Map();for(const r of csvRows){if(!r.key)continue;if(map.has(r.key))throw Error('مفتاح مكرر في CSV: '+r.key);map.set(r.key,r);}let applied=0,conflicts=0,missing=0,invalid=0;const result=current.map(x=>{const r=map.get(x.key);if(!r){missing++;return {...x,action:'missing'};}if(r.path!==x.path||r.kind!==x.kind||r.source!==x.source){invalid++;return {...x,action:'identity-mismatch'};}if(!String(r.translation).trim())return {...x,action:'empty'};if(x.translation&&x.translation!==r.translation&&!overwrite){conflicts++;return {...x,action:'conflict'};}applied++;return {...x,translation:r.translation,action:'applied'};});return {rows:result,applied,conflicts,missing,invalid};}
+ const api={HEAD,encode,parse,apply};if(typeof module!=='undefined'&&module.exports)module.exports=api;root.PZTranslatorCSVV10=api;if(typeof window!=='undefined')window.PZTranslatorCSVV10=api;
+})(typeof globalThis!=='undefined'?globalThis:(typeof window!=='undefined'?window:this));
+</script>
+<script>
+(function(){
+ const csv=window.PZTranslatorCSVV10;if(!csv)return;
+ const byId=id=>document.getElementById(id);
+ function rowsForCsv(){const counts=new Map();return items.map(x=>{const base=JSON.stringify([x.path||'',x.kind||'',x.source||'']);const n=counts.get(base)||0;counts.set(base,n+1);return {key:itemMemoryKey(x,n),path:x.path||'',kind:x.kind||'',source:x.source||'',translation:x.translated||''};});}
+ function downloadCsv(){const blob=new Blob([csv.encode(rowsForCsv())],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='PZ_Translation_Worksheet.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);}
+ byId('exportCsvBtn').addEventListener('click',()=>{if(!items.length)return;downloadCsv();byId('memoryStatus').className='status ok';byId('memoryStatus').textContent='تم تصدير جدول CSV.';});
+ byId('importCsvFile').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const parsed=csv.parse(await f.text()),current=rowsForCsv(),r=csv.apply(parsed,current);let applied=0;for(let i=0;i<items.length;i++){if(r.rows[i].action==='applied'){items[i].translated=r.rows[i].translation;applied++;}}render();updateStats();saveTranslations();byId('memoryStatus').className='status ok';byId('memoryStatus').textContent='استيراد CSV: طُبّق '+applied+' | تعارضات محفوظة '+r.conflicts;}catch(err){byId('memoryStatus').className='status err';byId('memoryStatus').textContent='فشل استيراد CSV: '+err.message;}e.target.value='';});
+ const oldUpdate=updateStats;updateStats=function(){oldUpdate();if(byId('exportCsvBtn'))byId('exportCsvBtn').disabled=!items.length;};
+})();
+</script>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);
+ function sessionRows(){const counts=new Map();return items.map(x=>{const b=JSON.stringify([x.path||'',x.kind||'',x.source||'']);const n=counts.get(b)||0;counts.set(b,n+1);return {key:itemMemoryKey(x,n),path:x.path||'',kind:x.kind||'',source:x.source||'',translation:x.translated||''};});}
+ function sessionObject(){return {format:'PZ-MOD-TRANSLATOR-SESSION',version:1,createdAt:new Date().toISOString(),archiveFingerprint:archiveKey(),archiveName:loadedName,archiveFiles:archive.size,entries:sessionRows()};}
+ const priorSave=saveTranslations;
+ saveTranslations=function(){priorSave();try{if(!archive.size)return;const obj=sessionObject();localStorage.setItem('aimtdemo:session:'+obj.archiveFingerprint,JSON.stringify(obj));$('saveState').textContent='حُفظت الترجمات والجلسة محلياً';}catch(e){}};
+ $('exportSessionBtn').addEventListener('click',()=>{if(!archive.size)return;downloadJson('PZ_Mod_Translator_Session_Backup.json',sessionObject());$('memoryStatus').className='status ok';$('memoryStatus').textContent='تم إنشاء نسخة احتياطية كاملة للجلسة.';});
+ $('importSessionFile').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.format!=='PZ-MOD-TRANSLATOR-SESSION'||d.version!==1||!Array.isArray(d.entries))throw Error('ملف النسخة الاحتياطية غير معروف.');if(!archive.size)throw Error('استورد ملف المود أولاً.');if(d.archiveFingerprint!==archiveKey())throw Error('النسخة الاحتياطية تخص موداً مختلفاً.');const current=sessionRows(),map=new Map(d.entries.map(r=>[r.key,r]));let applied=0,invalid=0;for(let i=0;i<items.length;i++){const r=map.get(current[i].key);if(!r)continue;if(r.path!==current[i].path||r.kind!==current[i].kind||r.source!==current[i].source||typeof r.translation!=='string'){invalid++;continue;}items[i].translated=r.translation;applied++;}render();updateStats();saveTranslations();$('memoryStatus').className='status ok';$('memoryStatus').textContent='تمت استعادة '+applied+' ترجمة.';}catch(err){$('memoryStatus').className='status err';$('memoryStatus').textContent='فشلت استعادة الجلسة: '+err.message;}e.target.value='';});
+ const oldStats=updateStats;updateStats=function(){oldStats();if($('exportSessionBtn'))$('exportSessionBtn').disabled=!archive.size;};
+ window.PZSessionV11={sessionRows,sessionObject};
+})();
+</script>
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "AI Mod Translator",
+  "description": "نظام احترافي لتعريب مودات Project Zomboid بالكامل من هاتف Android: استيراد ZIP ومجلدات، تحليل ملفات Lua وTranslate وJSON وXML وINI وCSV، ترجمة آلية متعددة المحركات (Google وMicrosoft وDeepL وLibreTranslate وMyMemory) مع المقارنة الذكية والانتقال الاحتياطي، ذاكرة ترجمة، فحص جودة، وتصدير ZIP معرب.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
